@@ -29,3 +29,6 @@ sw-injector.js
 
 # Dev scripts
 dev-*.sh
+
+# Claude Code local files and worktrees
+.claude/
