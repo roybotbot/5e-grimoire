@@ -13,7 +13,7 @@ export function SpeciesRow({ species, selected, onClick, even }: SpeciesRowProps
       type="button"
       onClick={onClick}
       aria-current={selected ? "true" : undefined}
-      className={`group flex h-11 w-full flex-shrink-0 cursor-pointer items-center gap-3 border-b border-black px-4 text-left transition-colors duration-100 ease-linear focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black ${selected ? 'bg-[#ff6600] text-black' : even ? 'bg-[#d4d4d4]/40 hover:bg-[#d4d4d4]' : 'bg-white hover:bg-[#d4d4d4]'}`}
+      className={`group flex h-11 w-full flex-shrink-0 cursor-pointer items-center gap-3 border-b border-ink px-4 text-left transition-colors duration-100 ease-linear focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink ${selected ? 'bg-[#ff6600] text-on-orange' : even ? 'bg-aluminum/40 hover:bg-aluminum' : 'bg-paper hover:bg-aluminum'}`}
     >
       <span className="flex-1 truncate text-[18.7px] font-medium">{species.name}</span>
 

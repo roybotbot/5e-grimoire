@@ -51,15 +51,15 @@ export function MultiDropdown({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`h-7 px-2 border border-black rounded-[2px] font-mono text-[13px] font-semibold uppercase tracking-[0.14em] cursor-pointer flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
+        className={`h-7 px-2 border border-ink rounded-[2px] font-mono text-[13px] font-semibold uppercase tracking-[0.14em] cursor-pointer flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
           selected.length > 0
-            ? "bg-black text-white"
-            : "bg-white text-black hover:bg-[#d4d4d4]"
+            ? "bg-ink text-paper"
+            : "bg-paper text-ink hover:bg-aluminum"
         }`}
       >
         {label}
         {selected.length > 0 && (
-          <span className="ml-1 border border-white px-1 tabular-nums">
+          <span className="ml-1 border border-paper px-1 tabular-nums">
             {selected.length}
           </span>
         )}
@@ -69,17 +69,17 @@ export function MultiDropdown({
       </button>
 
       {open && (
-        <div className="absolute top-full left-0 mt-1 z-50 bg-white border border-black shadow-[3px_3px_0_rgba(0,0,0,0.16)] max-h-[240px] overflow-y-auto min-w-[160px]">
+        <div className="absolute top-full left-0 mt-1 z-50 bg-paper border border-ink shadow-[3px_3px_0_var(--shadow-color)] max-h-[240px] overflow-y-auto min-w-[160px]">
           {options.map((option) => (
             <label
               key={option}
-              className="flex items-center gap-2 px-3 py-1.5 text-[15.8px] cursor-pointer hover:bg-black hover:text-white"
+              className="flex items-center gap-2 px-3 py-1.5 text-[15.8px] cursor-pointer hover:bg-ink hover:text-paper"
             >
               <input
                 type="checkbox"
                 checked={selected.includes(option)}
                 onChange={() => toggleOption(option)}
-                className="accent-black"
+                className="accent-ink"
               />
               {option}
             </label>

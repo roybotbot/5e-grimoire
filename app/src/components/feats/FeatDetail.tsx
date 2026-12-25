@@ -37,19 +37,19 @@ export function FeatDetail({ feat, onClose, onPrev, onNext }: FeatDetailProps) {
     <>
       {/* Backdrop (desktop only) */}
       <div
-        className="fixed inset-0 z-40 hidden bg-black/50 lg:block"
+        className="fixed inset-0 z-40 hidden bg-ink/50 lg:block"
         onClick={onClose}
       />
 
       {/* Panel */}
-      <div className="fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l-[1.5px] border-black bg-white shadow-[-6px_0_0_0_#000] animate-[slideIn_120ms_linear] sm:w-[80%] lg:w-[65%]">
+      <div className="fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l-[1.5px] border-ink bg-paper shadow-[-6px_0_0_0_var(--ink)] animate-[slideIn_120ms_linear] sm:w-[80%] lg:w-[65%]">
         {/* Top bar */}
-        <div className="flex h-12 flex-shrink-0 items-center justify-between border-b border-black px-4">
+        <div className="flex h-12 flex-shrink-0 items-center justify-between border-b border-ink px-4">
           <div className="flex min-w-0 items-center gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="flex h-7 flex-shrink-0 cursor-pointer items-center justify-center border border-black px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+              className="flex h-7 flex-shrink-0 cursor-pointer items-center justify-center border border-ink px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               aria-label="Close"
             >
               ← Back
@@ -65,9 +65,9 @@ export function FeatDetail({ feat, onClose, onPrev, onNext }: FeatDetailProps) {
         {/* Scrollable content */}
         <div className="flex-1 overflow-y-auto pb-8">
           <InstrumentPanel className="m-4 flex flex-col">
-            <InstrumentPanelContent className="flex flex-col gap-4 bg-white">
+            <InstrumentPanelContent className="flex flex-col gap-4 bg-paper">
               {feat.prerequisite && (
-                <div className="border border-black border-l-4 p-3">
+                <div className="border border-ink border-l-4 p-3">
                   <div className="mb-1 text-[13px] font-semibold uppercase tracking-[0.14em]">
                     Prerequisite
                   </div>

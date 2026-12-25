@@ -77,7 +77,7 @@ export function FeatListView() {
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-white text-black">
+    <div className="flex h-screen flex-col overflow-hidden bg-paper text-ink">
       <ListHeader
         title="Feats"
         count={`${results.length.toLocaleString()} feats`}

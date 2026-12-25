@@ -24,7 +24,7 @@ export function SpellStatsGrid({
   ];
 
   return (
-    <SpecGrid className="mx-4 border border-black sm:grid-cols-2">
+    <SpecGrid className="mx-4 border border-ink sm:grid-cols-2">
       {cells.map(({ label, value }) => (
         <SpecCell key={label} className="px-3 py-2">
           <SpecLabel>{label}</SpecLabel>

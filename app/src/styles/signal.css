@@ -1,51 +1,51 @@
 .style-signal {
   --signal-orange: #ff6600;
-  --signal-black: #000000;
-  --signal-white: #ffffff;
-  --signal-aluminum: #d4d4d4;
+  --signal-black: var(--ink);
+  --signal-white: var(--paper);
+  --signal-aluminum: var(--aluminum);
   --signal-font: "SF Mono", "Fira Code", "Roboto Mono", ui-monospace,
     Menlo, monospace;
-  --signal-shadow: 3px 3px 0 rgb(0 0 0 / 16%);
+  --signal-shadow: 3px 3px 0 var(--shadow-color);
 
-  --background: #ffffff;
-  --foreground: #000000;
-  --card: #ffffff;
-  --card-foreground: #000000;
-  --muted: #d4d4d4;
-  --muted-foreground: #000000;
-  --popover: #ffffff;
-  --popover-foreground: #000000;
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --muted: var(--aluminum);
+  --muted-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
   --primary: #ff6600;
-  --primary-foreground: #000000;
-  --secondary: #d4d4d4;
-  --secondary-foreground: #000000;
-  --accent: #000000;
-  --accent-foreground: #ffffff;
-  --destructive: #000000;
-  --destructive-foreground: #ffffff;
-  --border: #000000;
-  --input: #000000;
-  --ring: #000000;
+  --primary-foreground: var(--ink);
+  --secondary: var(--aluminum);
+  --secondary-foreground: var(--ink);
+  --accent: var(--ink);
+  --accent-foreground: var(--paper);
+  --destructive: var(--ink);
+  --destructive-foreground: var(--paper);
+  --border: var(--ink);
+  --input: var(--ink);
+  --ring: var(--ink);
 
-  --color-background: #ffffff !important;
-  --color-foreground: #000000 !important;
-  --color-card: #ffffff !important;
-  --color-card-foreground: #000000 !important;
-  --color-muted: #d4d4d4 !important;
-  --color-muted-foreground: #000000 !important;
-  --color-popover: #ffffff !important;
-  --color-popover-foreground: #000000 !important;
+  --color-background: var(--paper) !important;
+  --color-foreground: var(--ink) !important;
+  --color-card: var(--paper) !important;
+  --color-card-foreground: var(--ink) !important;
+  --color-muted: var(--aluminum) !important;
+  --color-muted-foreground: var(--ink) !important;
+  --color-popover: var(--paper) !important;
+  --color-popover-foreground: var(--ink) !important;
   --color-primary: #ff6600 !important;
-  --color-primary-foreground: #000000 !important;
-  --color-secondary: #d4d4d4 !important;
-  --color-secondary-foreground: #000000 !important;
-  --color-accent: #000000 !important;
-  --color-accent-foreground: #ffffff !important;
-  --color-destructive: #000000 !important;
-  --color-destructive-foreground: #ffffff !important;
-  --color-border: #000000 !important;
-  --color-input: #000000 !important;
-  --color-ring: #000000 !important;
+  --color-primary-foreground: var(--ink) !important;
+  --color-secondary: var(--aluminum) !important;
+  --color-secondary-foreground: var(--ink) !important;
+  --color-accent: var(--ink) !important;
+  --color-accent-foreground: var(--paper) !important;
+  --color-destructive: var(--ink) !important;
+  --color-destructive-foreground: var(--paper) !important;
+  --color-border: var(--ink) !important;
+  --color-input: var(--ink) !important;
+  --color-ring: var(--ink) !important;
 
   @apply font-mono text-[18.7px] tabular-nums;
 
@@ -56,7 +56,7 @@
   }
 
   .cn-button {
-    @apply rounded-[2px] border border-black px-3 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] transition-[background-color,color,transform] duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black disabled:opacity-50;
+    @apply rounded-[2px] border border-ink px-3 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] transition-[background-color,color,transform] duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-50;
   }
 
   .cn-button:active:not(:disabled) {
@@ -64,27 +64,27 @@
   }
 
   .cn-button-variant-default {
-    @apply bg-[#ff6600] text-black hover:bg-black hover:text-white;
+    @apply bg-[#ff6600] text-on-orange hover:bg-ink hover:text-paper;
   }
 
   .cn-button-variant-outline {
-    @apply bg-white text-black hover:bg-black hover:text-white;
+    @apply bg-paper text-ink hover:bg-ink hover:text-paper;
   }
 
   .cn-button-variant-secondary {
-    @apply bg-[#d4d4d4] text-black hover:bg-black hover:text-white;
+    @apply bg-aluminum text-ink hover:bg-ink hover:text-paper;
   }
 
   .cn-button-variant-ghost {
-    @apply border-transparent bg-transparent text-black hover:border-black;
+    @apply border-transparent bg-transparent text-ink hover:border-ink;
   }
 
   .cn-button-variant-destructive {
-    @apply bg-black text-white hover:bg-[#d4d4d4] hover:text-black;
+    @apply bg-ink text-paper hover:bg-aluminum hover:text-ink;
   }
 
   .cn-button-variant-link {
-    @apply border-transparent bg-transparent px-0 text-black underline underline-offset-4;
+    @apply border-transparent bg-transparent px-0 text-ink underline underline-offset-4;
   }
 
   .cn-button-size-xs {
@@ -147,51 +147,51 @@
   }
 
   .cn-button-group {
-    @apply gap-px bg-black;
+    @apply gap-px bg-ink;
   }
 
   .cn-button-group-text {
-    @apply border border-black bg-white px-3 font-mono text-[13px] uppercase tracking-[0.12em];
+    @apply border border-ink bg-paper px-3 font-mono text-[13px] uppercase tracking-[0.12em];
   }
 
   .cn-button-group-separator {
-    @apply bg-black;
+    @apply bg-ink;
   }
 
   .cn-badge {
-    @apply rounded-[2px] border border-black px-1.5 py-1 font-mono text-[11.5px] font-semibold uppercase tracking-[0.14em];
+    @apply rounded-[2px] border border-ink px-1.5 py-1 font-mono text-[11.5px] font-semibold uppercase tracking-[0.14em];
   }
 
   .cn-badge-variant-default {
-    @apply bg-black text-white;
+    @apply bg-ink text-paper;
   }
 
   .cn-badge-variant-secondary {
-    @apply bg-[#d4d4d4] text-black;
+    @apply bg-aluminum text-ink;
   }
 
   .cn-badge-variant-outline {
-    @apply bg-white text-black;
+    @apply bg-paper text-ink;
   }
 
   .cn-badge-variant-destructive {
-    @apply border-2 border-black bg-white text-black;
+    @apply border-2 border-ink bg-paper text-ink;
   }
 
   .cn-badge-variant-ghost {
-    @apply border-transparent bg-transparent text-black;
+    @apply border-transparent bg-transparent text-ink;
   }
 
   .cn-badge-variant-link {
-    @apply border-transparent bg-transparent text-black underline;
+    @apply border-transparent bg-transparent text-ink underline;
   }
 
   .cn-card {
-    @apply rounded-[2px] border border-black bg-white text-black shadow-[3px_3px_0_rgba(0,0,0,0.16)];
+    @apply rounded-[2px] border border-ink bg-paper text-ink shadow-[3px_3px_0_var(--shadow-color)];
   }
 
   .cn-card-header {
-    @apply gap-1 border-b border-black p-5;
+    @apply gap-1 border-b border-ink p-5;
   }
 
   .cn-card-title {
@@ -207,23 +207,23 @@
   }
 
   .cn-card-footer {
-    @apply border-t border-black p-5;
+    @apply border-t border-ink p-5;
   }
 
   .cn-separator {
-    @apply bg-black;
+    @apply bg-ink;
   }
 
   .cn-kbd {
-    @apply rounded-[2px] border border-black bg-[#d4d4d4] px-1.5 py-0.5 font-mono text-[13px] uppercase shadow-none;
+    @apply rounded-[2px] border border-ink bg-aluminum px-1.5 py-0.5 font-mono text-[13px] uppercase shadow-none;
   }
 
   .cn-readout {
-    @apply border-[1.5px] border-black bg-white text-black;
+    @apply border-[1.5px] border-ink bg-paper text-ink;
   }
 
   .cn-readout-header {
-    @apply border-black bg-black px-3 py-2 text-[13px] uppercase tracking-[0.14em] text-white;
+    @apply border-ink bg-ink px-3 py-2 text-[13px] uppercase tracking-[0.14em] text-paper;
   }
 
   .cn-readout-body {
@@ -231,7 +231,7 @@
   }
 
   .cn-readout-row {
-    @apply gap-4 border-b border-black py-2 last:border-b-0;
+    @apply gap-4 border-b border-ink py-2 last:border-b-0;
   }
 
   .cn-readout-key {
@@ -243,12 +243,12 @@
   }
 
   .cn-spec-grid {
-    @apply gap-px bg-black;
+    @apply gap-px bg-ink;
     grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   }
 
   .cn-spec-cell {
-    @apply min-w-0 bg-white p-4;
+    @apply min-w-0 bg-paper p-4;
   }
 
   .cn-spec-label {
@@ -264,23 +264,23 @@
   }
 
   .cn-status-indicator-mark {
-    @apply inline-flex size-4 items-center justify-center border border-black bg-white text-[13px] leading-none;
+    @apply inline-flex size-4 items-center justify-center border border-ink bg-paper text-[13px] leading-none;
   }
 
   .cn-status-indicator[data-status="online"] .cn-status-indicator-mark {
-    @apply bg-black text-white;
+    @apply bg-ink text-paper;
   }
 
   .cn-status-indicator[data-status="busy"] .cn-status-indicator-mark {
-    @apply bg-[#d4d4d4] text-black;
+    @apply bg-aluminum text-ink;
   }
 
   .cn-instrument-panel {
-    @apply border-[1.5px] border-black bg-[#d4d4d4] text-black;
+    @apply border-[1.5px] border-ink bg-aluminum text-ink;
   }
 
   .cn-instrument-panel-header {
-    @apply border-black bg-white p-4;
+    @apply border-ink bg-paper p-4;
   }
 
   .cn-instrument-panel-label {
@@ -296,7 +296,7 @@
   }
 
   .cn-instrument-panel-footer {
-    @apply border-black bg-white p-4;
+    @apply border-ink bg-paper p-4;
   }
 
   .cn-label {
@@ -336,7 +336,7 @@
   }
 
   .cn-field-description {
-    @apply m-0 text-[15.8px] leading-relaxed text-black;
+    @apply m-0 text-[15.8px] leading-relaxed text-ink;
   }
 
   .cn-field-separator {
@@ -344,23 +344,23 @@
   }
 
   .cn-field-separator-content {
-    @apply bg-white px-2 text-[13px] uppercase tracking-[0.14em];
+    @apply bg-paper px-2 text-[13px] uppercase tracking-[0.14em];
   }
 
   .cn-field-error {
-    @apply mb-2 mt-1 border-l-2 border-black pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em] text-black;
+    @apply mb-2 mt-1 border-l-2 border-ink pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em] text-ink;
   }
 
   .cn-input {
-    @apply h-11 border border-black bg-white px-3 text-[18.7px] tabular-nums transition-[background-color] duration-100 placeholder:text-black/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black aria-invalid:border-2;
+    @apply h-11 border border-ink bg-paper px-3 text-[18.7px] tabular-nums transition-[background-color] duration-100 placeholder:text-ink/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-invalid:border-2;
   }
 
   .cn-textarea {
-    @apply min-h-24 border border-black bg-white px-3 py-2 text-[18.7px] tabular-nums placeholder:text-black/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black aria-invalid:border-2;
+    @apply min-h-24 border border-ink bg-paper px-3 py-2 text-[18.7px] tabular-nums placeholder:text-ink/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-invalid:border-2;
   }
 
   .cn-select-trigger {
-    @apply h-11 w-full border border-black bg-white px-3 text-[15.8px] font-semibold uppercase tracking-[0.12em] transition-[background-color] duration-100 data-[size=sm]:h-9 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black aria-invalid:border-2;
+    @apply h-11 w-full border border-ink bg-paper px-3 text-[15.8px] font-semibold uppercase tracking-[0.12em] transition-[background-color] duration-100 data-[size=sm]:h-9 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink aria-invalid:border-2;
   }
 
   .cn-select-trigger-icon {
@@ -372,7 +372,7 @@
   }
 
   .cn-select-content {
-    @apply border border-black bg-white text-black shadow-[var(--signal-shadow)] duration-100 ease-linear data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0;
+    @apply border border-ink bg-paper text-ink shadow-[var(--signal-shadow)] duration-100 ease-linear data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0;
   }
 
   .cn-select-group {
@@ -384,7 +384,7 @@
   }
 
   .cn-select-item {
-    @apply py-2 pr-8 pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em] data-[highlighted]:bg-black data-[highlighted]:text-white;
+    @apply py-2 pr-8 pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em] data-[highlighted]:bg-ink data-[highlighted]:text-paper;
   }
 
   .cn-select-item-indicator {
@@ -396,16 +396,16 @@
   }
 
   .cn-select-separator {
-    @apply mx-1 my-1 h-px bg-black;
+    @apply mx-1 my-1 h-px bg-ink;
   }
 
   .cn-select-scroll-up-button,
   .cn-select-scroll-down-button {
-    @apply bg-white py-1;
+    @apply bg-paper py-1;
   }
 
   .cn-checkbox {
-    @apply size-5 border border-black bg-white transition-[background-color] duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black data-checked:bg-[#ff6600] data-checked:text-black;
+    @apply size-5 border border-ink bg-paper transition-[background-color] duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink data-checked:bg-[#ff6600] data-checked:text-ink;
   }
 
   .cn-checkbox-indicator {
@@ -417,7 +417,7 @@
   }
 
   .cn-radio-group-item {
-    @apply size-5 border-black bg-white transition-[background-color] duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black;
+    @apply size-5 border-ink bg-paper transition-[background-color] duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
   }
 
   .cn-radio-group-indicator {
@@ -429,15 +429,15 @@
   }
 
   .cn-radio-group-item[data-checked] .cn-radio-group-indicator-icon {
-    @apply bg-black;
+    @apply bg-ink;
   }
 
   .cn-switch {
-    @apply h-6 w-11 border border-black bg-white p-0.5 transition-[background-color] duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black data-checked:bg-black data-[size=sm]:h-5 data-[size=sm]:w-9;
+    @apply h-6 w-11 border border-ink bg-paper p-0.5 transition-[background-color] duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink data-checked:bg-ink data-[size=sm]:h-5 data-[size=sm]:w-9;
   }
 
   .cn-switch-thumb {
-    @apply size-4 bg-black transition-transform duration-100 ease-linear;
+    @apply size-4 bg-ink transition-transform duration-100 ease-linear;
   }
 
   .cn-switch[data-size="sm"] .cn-switch-thumb {
@@ -445,7 +445,7 @@
   }
 
   .cn-switch[data-checked] .cn-switch-thumb {
-    @apply bg-white;
+    @apply bg-paper;
     transform: translateX(22px);
   }
 
@@ -458,15 +458,15 @@
   }
 
   .cn-slider-track {
-    @apply h-2 border border-black bg-white data-vertical:h-full data-vertical:w-2;
+    @apply h-2 border border-ink bg-paper data-vertical:h-full data-vertical:w-2;
   }
 
   .cn-slider-range {
-    @apply bg-black;
+    @apply bg-ink;
   }
 
   .cn-slider-thumb {
-    @apply relative size-4 border border-black bg-white shadow-[var(--signal-shadow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black;
+    @apply relative size-4 border border-ink bg-paper shadow-[var(--signal-shadow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
   }
 
   .cn-slider-thumb::after {
@@ -476,11 +476,11 @@
   }
 
   .cn-input-group {
-    @apply h-11 border border-black bg-white transition-[background-color] duration-100;
+    @apply h-11 border border-ink bg-paper transition-[background-color] duration-100;
   }
 
   .cn-input-group:focus-within {
-    outline: 2px solid #000000;
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
 
@@ -493,19 +493,19 @@
   }
 
   .cn-input-group-addon-align-inline-start {
-    @apply self-stretch border-r border-black bg-[#d4d4d4];
+    @apply self-stretch border-r border-ink bg-aluminum;
   }
 
   .cn-input-group-addon-align-inline-end {
-    @apply self-stretch border-l border-black bg-[#d4d4d4];
+    @apply self-stretch border-l border-ink bg-aluminum;
   }
 
   .cn-input-group-addon-align-block-start {
-    @apply border-b border-black bg-[#d4d4d4] py-2;
+    @apply border-b border-ink bg-aluminum py-2;
   }
 
   .cn-input-group-addon-align-block-end {
-    @apply border-t border-black bg-[#d4d4d4] py-2;
+    @apply border-t border-ink bg-aluminum py-2;
   }
 
   .cn-input-group-text {
@@ -545,15 +545,15 @@
   }
 
   .cn-tabs-list {
-    @apply inline-flex items-center gap-1 border border-black bg-white p-1;
+    @apply inline-flex items-center gap-1 border border-ink bg-paper p-1;
   }
 
   .cn-tabs-trigger {
-    @apply px-3 py-2 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black data-[active]:border-b-2 data-[active]:border-b-black;
+    @apply px-3 py-2 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink data-[active]:border-b-2 data-[active]:border-b-ink;
   }
 
   .cn-tabs-indicator {
-    @apply h-0.5 bg-black;
+    @apply h-0.5 bg-ink;
   }
 
   .cn-tabs-content {
@@ -573,23 +573,23 @@
   }
 
   .cn-breadcrumb-link {
-    @apply text-black underline-offset-4 transition-colors duration-100 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black;
+    @apply text-ink underline-offset-4 transition-colors duration-100 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
   }
 
   .cn-breadcrumb-page {
-    @apply font-semibold text-black;
+    @apply font-semibold text-ink;
   }
 
   .cn-breadcrumb-separator {
-    @apply inline-flex size-4 items-center justify-center text-black;
+    @apply inline-flex size-4 items-center justify-center text-ink;
   }
 
   .cn-breadcrumb-ellipsis {
-    @apply inline-flex size-4 items-center justify-center text-black;
+    @apply inline-flex size-4 items-center justify-center text-ink;
   }
 
   .cn-dropdown-menu-content {
-    @apply rounded-none border border-black bg-white text-black shadow-[var(--signal-shadow)] duration-100 ease-linear data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0;
+    @apply rounded-none border border-ink bg-paper text-ink shadow-[var(--signal-shadow)] duration-100 ease-linear data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0;
   }
 
   .cn-dropdown-menu-label {
@@ -597,15 +597,15 @@
   }
 
   .cn-dropdown-menu-item {
-    @apply py-2 pr-8 pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em] data-[highlighted]:bg-black data-[highlighted]:text-white;
+    @apply py-2 pr-8 pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em] data-[highlighted]:bg-ink data-[highlighted]:text-paper;
   }
 
   .cn-dropdown-menu-checkbox-item {
-    @apply py-2 pr-8 pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em] data-[highlighted]:bg-black data-[highlighted]:text-white;
+    @apply py-2 pr-8 pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em] data-[highlighted]:bg-ink data-[highlighted]:text-paper;
   }
 
   .cn-dropdown-menu-radio-item {
-    @apply py-2 pr-8 pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em] data-[highlighted]:bg-black data-[highlighted]:text-white;
+    @apply py-2 pr-8 pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em] data-[highlighted]:bg-ink data-[highlighted]:text-paper;
   }
 
   .cn-dropdown-menu-item-indicator {
@@ -613,7 +613,7 @@
   }
 
   .cn-dropdown-menu-separator {
-    @apply mx-1 my-1 h-px bg-black;
+    @apply mx-1 my-1 h-px bg-ink;
   }
 
   .cn-dropdown-menu-shortcut {
@@ -621,19 +621,19 @@
   }
 
   .cn-dropdown-menu-sub-trigger {
-    @apply py-2 pr-8 pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em] data-popup-open:bg-black data-popup-open:text-white;
+    @apply py-2 pr-8 pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em] data-popup-open:bg-ink data-popup-open:text-paper;
   }
 
   .cn-dropdown-menu-sub-content {
-    @apply rounded-none border border-black bg-white text-black shadow-[var(--signal-shadow)] duration-100 ease-linear data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0;
+    @apply rounded-none border border-ink bg-paper text-ink shadow-[var(--signal-shadow)] duration-100 ease-linear data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0;
   }
 
   .cn-tooltip-content {
-    @apply rounded-none bg-black px-2 py-1 text-[13px] font-semibold uppercase tracking-[0.14em] text-white duration-100 ease-linear data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0;
+    @apply rounded-none bg-ink px-2 py-1 text-[13px] font-semibold uppercase tracking-[0.14em] text-paper duration-100 ease-linear data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0;
   }
 
   .cn-tooltip-arrow {
-    @apply bg-black fill-black;
+    @apply bg-ink fill-ink;
   }
 
   .cn-accordion {
@@ -641,11 +641,11 @@
   }
 
   .cn-accordion-item {
-    @apply border-b border-black last:border-b-0;
+    @apply border-b border-ink last:border-b-0;
   }
 
   .cn-accordion-trigger {
-    @apply flex w-full items-center justify-between gap-3 px-4 py-3 text-left font-mono text-[13px] font-semibold uppercase tracking-[0.14em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black;
+    @apply flex w-full items-center justify-between gap-3 px-4 py-3 text-left font-mono text-[13px] font-semibold uppercase tracking-[0.14em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
   }
 
   .cn-accordion-trigger-icon {
@@ -661,15 +661,15 @@
   }
 
   .cn-collapsible {
-    @apply overflow-hidden rounded-none border border-black bg-white;
+    @apply overflow-hidden rounded-none border border-ink bg-paper;
   }
 
   .cn-collapsible-trigger {
-    @apply flex w-full items-center justify-between gap-3 bg-white px-4 py-2.5 text-left font-mono text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black data-panel-open:bg-black data-panel-open:text-white;
+    @apply flex w-full items-center justify-between gap-3 bg-paper px-4 py-2.5 text-left font-mono text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink data-panel-open:bg-ink data-panel-open:text-paper;
   }
 
   .cn-collapsible-content {
-    @apply border-t border-black px-4 py-3 text-[15.8px] leading-relaxed;
+    @apply border-t border-ink px-4 py-3 text-[15.8px] leading-relaxed;
   }
 
   .cn-pagination {
@@ -685,7 +685,7 @@
   }
 
   .cn-pagination-link {
-    @apply gap-1.5 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black data-[active=true]:bg-black data-[active=true]:text-white;
+    @apply gap-1.5 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink data-[active=true]:bg-ink data-[active=true]:text-paper;
   }
 
   .cn-pagination-previous {
@@ -705,7 +705,7 @@
   }
 
   .cn-pagination-ellipsis {
-    @apply size-9 text-[13px] font-semibold text-black;
+    @apply size-9 text-[13px] font-semibold text-ink;
   }
 
   .cn-table-container {
@@ -717,15 +717,15 @@
   }
 
   .cn-table-header {
-    @apply bg-black text-white;
+    @apply bg-ink text-paper;
   }
 
   .cn-table-body {
-    @apply bg-white;
+    @apply bg-paper;
   }
 
   .cn-table-footer {
-    @apply border-t border-black bg-[#d4d4d4] font-semibold;
+    @apply border-t border-ink bg-aluminum font-semibold;
   }
 
   .cn-table-row {
@@ -733,39 +733,39 @@
   }
 
   .cn-table-head {
-    @apply h-9 border-b border-black bg-black px-3 py-2 text-left align-middle font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-white;
+    @apply h-9 border-b border-ink bg-ink px-3 py-2 text-left align-middle font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-paper;
   }
 
   .cn-table-cell {
-    @apply border-b border-black px-3 py-2 align-middle;
+    @apply border-b border-ink px-3 py-2 align-middle;
   }
 
   .cn-table-caption {
-    @apply px-3 py-2 text-center font-mono text-[13px] uppercase tracking-[0.14em] text-black;
+    @apply px-3 py-2 text-center font-mono text-[13px] uppercase tracking-[0.14em] text-ink;
   }
 
   .cn-item {
-    @apply gap-3 px-3 py-2 text-[15.8px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black;
+    @apply gap-3 px-3 py-2 text-[15.8px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink;
   }
 
   .cn-item-group {
-    @apply gap-px border border-black bg-black;
+    @apply gap-px border border-ink bg-ink;
   }
 
   .cn-item-separator {
-    @apply bg-black;
+    @apply bg-ink;
   }
 
   .cn-item-variant-default {
-    @apply bg-white text-black;
+    @apply bg-paper text-ink;
   }
 
   .cn-item-variant-outline {
-    @apply rounded-none border border-black bg-white text-black;
+    @apply rounded-none border border-ink bg-paper text-ink;
   }
 
   .cn-item-variant-muted {
-    @apply bg-[#d4d4d4] text-black;
+    @apply bg-aluminum text-ink;
   }
 
   .cn-item-size-default {
@@ -785,11 +785,11 @@
   }
 
   .cn-item-media-variant-default {
-    @apply bg-black text-white;
+    @apply bg-ink text-paper;
   }
 
   .cn-item-media-variant-icon {
-    @apply border border-black bg-white text-black;
+    @apply border border-ink bg-paper text-ink;
   }
 
   .cn-item-media-variant-image {
@@ -805,7 +805,7 @@
   }
 
   .cn-item-description {
-    @apply text-[14.4px] leading-relaxed text-black/70;
+    @apply text-[14.4px] leading-relaxed text-ink/70;
   }
 
   .cn-item-actions {
@@ -829,12 +829,12 @@
 
   .cn-dialog-content,
   .cn-alert-dialog-content {
-    @apply border-[1.5px] border-black bg-white text-black shadow-[var(--signal-shadow)] duration-100 ease-linear data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0;
+    @apply border-[1.5px] border-ink bg-paper text-ink shadow-[var(--signal-shadow)] duration-100 ease-linear data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0;
   }
 
   .cn-dialog-header,
   .cn-alert-dialog-header {
-    @apply gap-1 border-b border-black p-4;
+    @apply gap-1 border-b border-ink p-4;
   }
 
   .cn-dialog-title,
@@ -849,7 +849,7 @@
 
   .cn-dialog-footer,
   .cn-alert-dialog-footer {
-    @apply gap-2 border-t border-black p-4;
+    @apply gap-2 border-t border-ink p-4;
   }
 
   .cn-dialog-close {
@@ -857,11 +857,11 @@
   }
 
   .cn-alert-dialog-media {
-    @apply size-10 border border-black;
+    @apply size-10 border border-ink;
   }
 
   .cn-toggle {
-    @apply rounded-[2px] border border-black bg-white px-3 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-black transition-[background-color,color] duration-100 hover:bg-[#d4d4d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black data-pressed:bg-black data-pressed:text-white;
+    @apply rounded-[2px] border border-ink bg-paper px-3 font-mono text-[13px] font-semibold uppercase tracking-[0.14em] text-ink transition-[background-color,color] duration-100 hover:bg-aluminum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink data-pressed:bg-ink data-pressed:text-paper;
   }
 
   .cn-toggle-size-sm {
@@ -877,7 +877,7 @@
   }
 
   .cn-toggle-group {
-    @apply gap-px bg-black;
+    @apply gap-px bg-ink;
   }
 
   .cn-toggle-group-item {
@@ -893,15 +893,15 @@
   }
 
   .cn-tooltip-content {
-    @apply rounded-[2px] border border-black bg-black px-2 py-1 font-mono text-[13px] uppercase tracking-[0.12em] text-white;
+    @apply rounded-[2px] border border-ink bg-ink px-2 py-1 font-mono text-[13px] uppercase tracking-[0.12em] text-paper;
   }
 
   .cn-tabs-list-variant-default {
-    @apply border border-black bg-white;
+    @apply border border-ink bg-paper;
   }
 
   .cn-tabs-list-variant-line {
-    @apply border-0 border-b border-black bg-transparent p-0;
+    @apply border-0 border-b border-ink bg-transparent p-0;
   }
 
   @media (prefers-reduced-motion: reduce) {

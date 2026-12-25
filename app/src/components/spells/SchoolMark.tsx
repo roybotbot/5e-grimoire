@@ -16,7 +16,7 @@ export function SchoolMark({ schoolIndex, title }: SchoolMarkProps) {
         background: getSchoolColor(schoolIndex),
         color: getSchoolTextColor(schoolIndex),
       }}
-      className="inline-flex h-5 w-8 flex-shrink-0 items-center justify-center rounded-[2px] border border-black text-[13px] font-semibold uppercase tracking-[0.14em]"
+      className="inline-flex h-5 w-8 flex-shrink-0 items-center justify-center rounded-[2px] border border-ink text-[13px] font-semibold uppercase tracking-[0.14em]"
     >
       {getSchoolCode(schoolIndex)}
     </span>

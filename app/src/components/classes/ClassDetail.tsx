@@ -14,7 +14,7 @@ interface ClassDetailProps {
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-2 border-b border-black pb-1 text-[13px] font-semibold uppercase tracking-[0.14em]">
+    <div className="mb-2 border-b border-ink pb-1 text-[13px] font-semibold uppercase tracking-[0.14em]">
       {children}
     </div>
   );
@@ -68,19 +68,19 @@ export function ClassDetail({ classData, onClose, onPrev, onNext }: ClassDetailP
     <>
       {/* Backdrop (desktop only) */}
       <div
-        className="fixed inset-0 z-40 hidden bg-black/40 lg:block"
+        className="fixed inset-0 z-40 hidden bg-ink/40 lg:block"
         onClick={onClose}
       />
 
       {/* Panel */}
-      <div className="fixed inset-y-0 right-0 z-50 flex w-full animate-[slideIn_120ms_linear] flex-col border-l-[1.5px] border-black bg-white shadow-[-4px_0_0_#000] sm:w-[80%] lg:w-[65%]">
+      <div className="fixed inset-y-0 right-0 z-50 flex w-full animate-[slideIn_120ms_linear] flex-col border-l-[1.5px] border-ink bg-paper shadow-[-4px_0_0_var(--ink)] sm:w-[80%] lg:w-[65%]">
         {/* Top bar */}
-        <div className="flex h-12 flex-shrink-0 items-center justify-between border-b border-black bg-white px-4">
+        <div className="flex h-12 flex-shrink-0 items-center justify-between border-b border-ink bg-paper px-4">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="flex h-7 flex-shrink-0 cursor-pointer items-center border border-black bg-white px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+              className="flex h-7 flex-shrink-0 cursor-pointer items-center border border-ink bg-paper px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               aria-label="Close"
             >
               ← Back
@@ -96,9 +96,9 @@ export function ClassDetail({ classData, onClose, onPrev, onNext }: ClassDetailP
         {/* Scrollable content */}
         <div className="flex-1 overflow-y-auto pb-8">
           {/* Summary */}
-          <div className="border-b border-black px-4 py-4">
+          <div className="border-b border-ink px-4 py-4">
             <SectionHeading>Summary</SectionHeading>
-            <SpecGrid className="grid-cols-2 border border-black">
+            <SpecGrid className="grid-cols-2 border border-ink">
               <SpecCell>
                 <SpecLabel>Hit Die</SpecLabel>
                 <SpecValue>{hitDie}</SpecValue>
@@ -119,7 +119,7 @@ export function ClassDetail({ classData, onClose, onPrev, onNext }: ClassDetailP
           </div>
 
           {/* Proficiencies */}
-          <div className="border-b border-black px-4 py-4">
+          <div className="border-b border-ink px-4 py-4">
             <Readout>
               <ReadoutHeader className="px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.14em]">
                 Proficiencies
@@ -131,13 +131,13 @@ export function ClassDetail({ classData, onClose, onPrev, onNext }: ClassDetailP
                     {classData.armorProficiencies.join(", ") || "None"}
                   </ReadoutValue>
                 </ReadoutRow>
-                <ReadoutRow className="gap-4 border-t border-black px-3 py-2">
+                <ReadoutRow className="gap-4 border-t border-ink px-3 py-2">
                   <ReadoutKey className="text-[13px] uppercase tracking-[0.14em]">Weapons</ReadoutKey>
                   <ReadoutValue className="text-right text-[15.8px]">
                     {classData.weaponProficiencies.join(", ") || "None"}
                   </ReadoutValue>
                 </ReadoutRow>
-                <ReadoutRow className="gap-4 border-t border-black px-3 py-2">
+                <ReadoutRow className="gap-4 border-t border-ink px-3 py-2">
                   <ReadoutKey className="text-[13px] uppercase tracking-[0.14em]">Skills</ReadoutKey>
                   <ReadoutValue className="text-right text-[15.8px]">{skillsDisplay}</ReadoutValue>
                 </ReadoutRow>
@@ -147,7 +147,7 @@ export function ClassDetail({ classData, onClose, onPrev, onNext }: ClassDetailP
 
           {/* Subclasses */}
           {classData.subclasses.length > 0 && (
-            <div className="border-b border-black px-4 py-4">
+            <div className="border-b border-ink px-4 py-4">
               <SectionHeading>Subclasses</SectionHeading>
               <div className="flex flex-wrap gap-1.5">
                 {classData.subclasses.map((sub) => (
@@ -166,7 +166,7 @@ export function ClassDetail({ classData, onClose, onPrev, onNext }: ClassDetailP
               <div className="flex flex-col gap-6">
                 {sortedLevels.map((level) => (
                   <div key={level}>
-                    <div className="mb-2 inline-block bg-black px-2 py-0.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-white">
+                    <div className="mb-2 inline-block bg-ink px-2 py-0.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-paper">
                       Level {level}
                     </div>
                     <div className="flex flex-col gap-4">

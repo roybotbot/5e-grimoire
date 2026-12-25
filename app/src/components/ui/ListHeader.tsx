@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router";
+import { ThemeToggle } from "./ThemeToggle";
 
 interface ListHeaderProps {
   title: string;
@@ -12,12 +13,12 @@ interface ListHeaderProps {
 
 export function ListHeader({ title, count, children, actions }: ListHeaderProps) {
   return (
-    <header className="flex h-12 flex-shrink-0 items-center justify-between border-b border-black bg-white px-4">
+    <header className="flex h-12 flex-shrink-0 items-center justify-between border-b border-ink bg-paper px-4">
       <div className="flex items-center gap-3">
         <Link
           to="/"
           aria-label="Back to home"
-          className="flex h-7 items-center border border-black px-2 text-[13px] font-semibold uppercase tracking-[0.14em] hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          className="flex h-7 items-center border border-ink px-2 text-[13px] font-semibold uppercase tracking-[0.14em] hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           ← Home
         </Link>
@@ -28,8 +29,9 @@ export function ListHeader({ title, count, children, actions }: ListHeaderProps)
       </div>
       <div className="flex items-center gap-3">
         {actions}
+        <ThemeToggle />
         {count && (
-          <span className="text-[15.8px] uppercase tracking-[0.12em] tabular-nums">
+          <span className="hidden text-[15.8px] sm:inline uppercase tracking-[0.12em] tabular-nums">
             {count}
           </span>
         )}

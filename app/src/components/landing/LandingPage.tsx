@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { StatusIndicator } from "../ui/signal-status-indicator";
+import { ThemeToggle } from "../ui/ThemeToggle";
 
 interface Entry {
   id: string;
@@ -19,13 +20,16 @@ const ENTRIES: Entry[] = [
 ];
 
 const ROW_BASE =
-  "grid grid-cols-[3rem_1fr_auto] items-stretch border-b border-black last:border-b-0";
+  "grid grid-cols-[3rem_1fr_auto] items-stretch border-b border-ink last:border-b-0";
 const INDEX_CELL =
-  "flex items-center justify-center border-r border-black text-[13px] font-semibold tracking-[0.14em] tabular-nums";
+  "flex items-center justify-center border-r border-ink text-[13px] font-semibold tracking-[0.14em] tabular-nums";
 
 export function LandingPage() {
   return (
-    <div className="relative flex min-h-screen w-full flex-col items-center justify-center bg-white px-4">
+    <div className="relative flex min-h-screen w-full flex-col items-center justify-center bg-paper px-4">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-md">
         <header className="mb-4">
           <p className="m-0 text-[13px] font-semibold uppercase tracking-[0.14em]">
@@ -41,9 +45,9 @@ export function LandingPage() {
 
         <nav
           aria-label="Reference sections"
-          className="border-[1.5px] border-black bg-white"
+          className="border-[1.5px] border-ink bg-paper"
         >
-          <div className="flex items-center justify-between border-b border-black bg-black px-3 py-2 text-[13px] uppercase tracking-[0.14em] text-white">
+          <div className="flex items-center justify-between border-b border-ink bg-ink px-3 py-2 text-[13px] uppercase tracking-[0.14em] text-paper">
             <span>Index</span>
             <span className="tabular-nums">{ENTRIES.length} entries</span>
           </div>
@@ -54,10 +58,10 @@ export function LandingPage() {
                 <Link
                   key={entry.id}
                   to={entry.to}
-                  className={`${ROW_BASE} no-underline transition-colors duration-100 hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black`}
+                  className={`${ROW_BASE} no-underline transition-colors duration-100 hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink`}
                 >
                   <span
-                    className={`${INDEX_CELL} ${i === 0 ? "bg-[#ff6600] text-black" : ""}`}
+                    className={`${INDEX_CELL} ${i === 0 ? "bg-[#ff6600] text-on-orange" : ""}`}
                   >
                     {index}
                   </span>
@@ -74,7 +78,7 @@ export function LandingPage() {
             return (
               <div
                 key={entry.id}
-                className={`${ROW_BASE} bg-[#d4d4d4]`}
+                className={`${ROW_BASE} bg-aluminum`}
                 aria-disabled="true"
               >
                 <span className={INDEX_CELL}>{index}</span>

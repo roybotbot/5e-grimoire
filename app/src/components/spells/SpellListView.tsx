@@ -98,7 +98,7 @@ export function SpellListView() {
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-white">
+    <div className="flex h-screen flex-col overflow-hidden bg-paper">
       <ListHeader
         title="Spells"
         count={

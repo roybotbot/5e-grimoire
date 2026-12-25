@@ -62,10 +62,10 @@ export function SpellDetail({ spell, onClose, onPrev, onNext }: SpellDetailProps
 
       {/* Panel */}
       <div
-        className="fixed inset-y-0 right-0 z-50 flex w-full animate-[slideIn_120ms_linear] flex-col border-l-[1.5px] border-black bg-white shadow-[-3px_0_0_rgba(0,0,0,0.16)] sm:w-[80%] lg:w-[65%]"
+        className="fixed inset-y-0 right-0 z-50 flex w-full animate-[slideIn_120ms_linear] flex-col border-l-[1.5px] border-ink bg-paper shadow-[-3px_0_0_var(--shadow-color)] sm:w-[80%] lg:w-[65%]"
       >
         {/* Top bar */}
-        <div className="flex h-12 flex-shrink-0 items-center justify-between gap-3 border-b border-black bg-white px-4">
+        <div className="flex h-12 flex-shrink-0 items-center justify-between gap-3 border-b border-ink bg-paper px-4">
           <div className="flex min-w-0 items-center gap-2">
             <Button
               variant="outline"
@@ -99,8 +99,8 @@ export function SpellDetail({ spell, onClose, onPrev, onNext }: SpellDetailProps
         </div>
 
         {/* Scrollable content */}
-        <div className="flex-1 overflow-y-auto bg-[#d4d4d4] p-4">
-          <InstrumentPanel className="bg-white">
+        <div className="flex-1 overflow-y-auto bg-aluminum p-4">
+          <InstrumentPanel className="bg-paper">
             <SpellHeader
               name={spell.name}
               level={spell.level}
@@ -118,7 +118,7 @@ export function SpellDetail({ spell, onClose, onPrev, onNext }: SpellDetailProps
               />
             </div>
 
-            <InstrumentPanelContent className="border-t border-black">
+            <InstrumentPanelContent className="border-t border-ink">
               <InstrumentPanelLabel className="mb-2">Description</InstrumentPanelLabel>
               <SpellDescription entries={spell.description} />
 

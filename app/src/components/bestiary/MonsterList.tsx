@@ -59,7 +59,7 @@ export function MonsterList({ monsters, selectedId, onSelect }: MonsterListProps
 
   if (monsters.length === 0) {
     return (
-      <div className="flex flex-1 items-center justify-center overflow-y-auto bg-white text-[15.8px] uppercase tracking-[0.12em]">
+      <div className="flex flex-1 items-center justify-center overflow-y-auto bg-paper text-[15.8px] uppercase tracking-[0.12em]">
         No creatures match your filters
       </div>
     );

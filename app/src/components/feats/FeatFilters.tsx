@@ -28,7 +28,7 @@ export function FeatFilters({
 
   return (
     <div
-      className="relative z-10 flex flex-shrink-0 flex-col gap-1.5 border-b border-black bg-white px-4 py-2"
+      className="relative z-10 flex flex-shrink-0 flex-col gap-1.5 border-b border-ink bg-paper px-4 py-2"
     >
       {/* Row: Category pills + prerequisite toggle + source dropdown + clear */}
       <div className="flex items-center gap-2 flex-wrap">
@@ -71,7 +71,7 @@ export function FeatFilters({
           <button
             type="button"
             onClick={onClearAll}
-            className="ml-auto h-7 cursor-pointer border border-black bg-white px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 hover:bg-[#d4d4d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            className="ml-auto h-7 cursor-pointer border border-ink bg-paper px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 hover:bg-aluminum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Clear All
           </button>

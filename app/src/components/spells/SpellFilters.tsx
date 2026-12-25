@@ -78,7 +78,7 @@ function FilterClearButton({
     <button
       type="button"
       onClick={onClick}
-      className="h-7 cursor-pointer rounded-[2px] border border-black bg-white px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+      className="h-7 cursor-pointer rounded-[2px] border border-ink bg-paper px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       aria-label={`Clear ${label} filter`}
       title={`Clear ${label} filter`}
     >
@@ -112,7 +112,7 @@ export function SpellFilters({
   const selectedSources = filters.sources ? Array.from(filters.sources) : [];
 
   return (
-    <div className="relative z-10 flex flex-shrink-0 flex-col gap-1.5 border-b border-black bg-white px-4 py-2">
+    <div className="relative z-10 flex flex-shrink-0 flex-col gap-1.5 border-b border-ink bg-paper px-4 py-2">
       {/* Row 1: Level */}
       <div className="flex items-center gap-2 flex-wrap">
         <span className={LABEL}>Level</span>
@@ -156,7 +156,7 @@ export function SpellFilters({
           </div>
         </div>
 
-        <div className="w-px self-stretch bg-black" />
+        <div className="w-px self-stretch bg-ink" />
 
         <div className="flex items-center gap-2 flex-wrap">
           <span className={LABEL}>Time</span>
@@ -206,7 +206,7 @@ export function SpellFilters({
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className="h-7 cursor-pointer rounded-[2px] border border-black bg-white px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-[#d4d4d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+          className="h-7 cursor-pointer rounded-[2px] border border-ink bg-paper px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-aluminum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           {expanded ? "Less ▴" : "More ▾"}
         </button>
@@ -215,7 +215,7 @@ export function SpellFilters({
           <button
             type="button"
             onClick={onClearAll}
-            className="ml-auto h-7 cursor-pointer rounded-[2px] border border-black bg-white px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            className="ml-auto h-7 cursor-pointer rounded-[2px] border border-ink bg-paper px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Clear All
           </button>

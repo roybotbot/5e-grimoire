@@ -66,7 +66,7 @@ export function ClassListView() {
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-white">
+    <div className="flex h-screen flex-col overflow-hidden bg-paper">
       <ListHeader
         title="Classes"
         count={`${results.length.toLocaleString()} classes`}

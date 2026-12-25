@@ -55,7 +55,7 @@ function renderList(entry: SpellEntryList, key: React.Key) {
 
 function renderTable(entry: SpellEntryTable, key: React.Key) {
   return (
-    <table key={key} className="w-full border-collapse border border-black">
+    <table key={key} className="w-full border-collapse border border-ink">
       {entry.caption && (
         <caption className="pb-1 text-left text-[13px] font-semibold uppercase tracking-[0.14em]">
           {entry.caption}
@@ -66,7 +66,7 @@ function renderTable(entry: SpellEntryTable, key: React.Key) {
           {entry.colLabels.map((label, i) => (
             <th
               key={i}
-              className="border-b border-black bg-[#d4d4d4] px-2 py-1 text-left text-[13px] font-semibold uppercase tracking-[0.12em]"
+              className="border-b border-ink bg-aluminum px-2 py-1 text-left text-[13px] font-semibold uppercase tracking-[0.12em]"
             >
               {label}
             </th>
@@ -79,7 +79,7 @@ function renderTable(entry: SpellEntryTable, key: React.Key) {
             {row.map((cell, ci) => (
               <td
                 key={ci}
-                className="border-b border-black/30 px-2 py-1 text-[18.7px] tabular-nums"
+                className="border-b border-ink/30 px-2 py-1 text-[18.7px] tabular-nums"
               >
                 {renderTaggedText(cell)}
               </td>

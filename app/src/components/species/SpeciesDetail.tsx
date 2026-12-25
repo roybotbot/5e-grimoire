@@ -33,19 +33,19 @@ export function SpeciesDetail({ species, onClose, onPrev, onNext }: SpeciesDetai
     <>
       {/* Backdrop (desktop only) */}
       <div
-        className="fixed inset-0 z-40 hidden bg-black/40 lg:block"
+        className="fixed inset-0 z-40 hidden bg-ink/40 lg:block"
         onClick={onClose}
       />
 
       {/* Panel */}
-      <div className="fixed inset-y-0 right-0 z-50 flex w-full animate-[slideIn_120ms_linear] flex-col border-l-[1.5px] border-black bg-white shadow-[-4px_0_0_#000] sm:w-[80%] lg:w-[65%]">
+      <div className="fixed inset-y-0 right-0 z-50 flex w-full animate-[slideIn_120ms_linear] flex-col border-l-[1.5px] border-ink bg-paper shadow-[-4px_0_0_var(--ink)] sm:w-[80%] lg:w-[65%]">
         {/* Top bar */}
-        <div className="flex h-12 flex-shrink-0 items-center justify-between border-b border-black bg-white px-4">
+        <div className="flex h-12 flex-shrink-0 items-center justify-between border-b border-ink bg-paper px-4">
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="flex h-7 flex-shrink-0 cursor-pointer items-center border border-black bg-white px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+              className="flex h-7 flex-shrink-0 cursor-pointer items-center border border-ink bg-paper px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               aria-label="Close"
             >
               ← Back
@@ -58,7 +58,7 @@ export function SpeciesDetail({ species, onClose, onPrev, onNext }: SpeciesDetai
 
         {/* Scrollable content */}
         <div className="flex-1 overflow-y-auto pb-8">
-          <SpecGrid className="mx-4 mt-4 grid-cols-2 border border-black">
+          <SpecGrid className="mx-4 mt-4 grid-cols-2 border border-ink">
             <SpecCell>
               <SpecLabel>Size</SpecLabel>
               <SpecValue>{species.sizeDisplay}</SpecValue>

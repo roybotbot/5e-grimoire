@@ -59,8 +59,8 @@ export function SpellList({ spells, selectedId, onSelect }: SpellListProps) {
 
   if (spells.length === 0) {
     return (
-      <div className="flex flex-1 items-center justify-center overflow-y-auto bg-white">
-        <p className="m-0 border-l-2 border-black pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em]">
+      <div className="flex flex-1 items-center justify-center overflow-y-auto bg-paper">
+        <p className="m-0 border-l-2 border-ink pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em]">
           No spells match your filters
         </p>
       </div>
@@ -68,7 +68,7 @@ export function SpellList({ spells, selectedId, onSelect }: SpellListProps) {
   }
 
   return (
-    <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto bg-white">
+    <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto bg-paper">
       {spells.map((spell, index) => (
         <SpellRow
           key={spell.id}

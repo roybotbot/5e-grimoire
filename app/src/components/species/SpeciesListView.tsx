@@ -78,7 +78,7 @@ export function SpeciesListView() {
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-white">
+    <div className="flex h-screen flex-col overflow-hidden bg-paper">
       <ListHeader
         title="Species"
         count={`${results.length.toLocaleString()} species`}

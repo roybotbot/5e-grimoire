@@ -90,7 +90,7 @@ export function BestiaryListView() {
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-white text-black">
+    <div className="flex h-screen flex-col overflow-hidden bg-paper text-ink">
       <ListHeader
         title="Bestiary"
         count={`${results.length.toLocaleString()} creatures`}

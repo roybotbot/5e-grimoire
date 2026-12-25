@@ -5,7 +5,7 @@ export function LoadingState({ label }: { label: string }) {
   return (
     <div
       role="status"
-      className="flex h-screen flex-col items-center justify-center gap-3 bg-white"
+      className="flex h-screen flex-col items-center justify-center gap-3 bg-paper"
     >
       <StatusIndicator status="busy">Loading</StatusIndicator>
       <p className="m-0 text-[15.8px] uppercase tracking-[0.12em]">{label}</p>
@@ -23,10 +23,10 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="flex h-screen flex-col items-center justify-center gap-3 bg-white"
+      className="flex h-screen flex-col items-center justify-center gap-3 bg-paper"
     >
       <StatusIndicator status="error">Failed</StatusIndicator>
-      <p className="m-0 max-w-md border-l-2 border-black pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em]">
+      <p className="m-0 max-w-md border-l-2 border-ink pl-2 text-[15.8px] font-semibold uppercase tracking-[0.12em]">
         {message}
       </p>
       <Button variant="outline" onClick={onRetry}>

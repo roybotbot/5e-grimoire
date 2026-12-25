@@ -27,7 +27,7 @@ export function SpeciesFilters({
 
   return (
     <div
-      className="relative z-10 flex flex-shrink-0 flex-col gap-1.5 border-b border-black bg-white px-4 py-2"
+      className="relative z-10 flex flex-shrink-0 flex-col gap-1.5 border-b border-ink bg-paper px-4 py-2"
     >
       {/* Row: Size pills | Darkvision toggle | Source dropdown | Clear All */}
       <div className="flex items-center gap-2 flex-wrap">
@@ -45,7 +45,7 @@ export function SpeciesFilters({
           ))}
         </div>
 
-        <div className="w-px self-stretch bg-black" aria-hidden="true" />
+        <div className="w-px self-stretch bg-ink" aria-hidden="true" />
 
         <Toggle
           label="Darkvision"
@@ -64,7 +64,7 @@ export function SpeciesFilters({
           <button
             type="button"
             onClick={onClearAll}
-            className="ml-auto min-h-7 cursor-pointer border border-black bg-white px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            className="ml-auto min-h-7 cursor-pointer border border-ink bg-paper px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Clear All
           </button>
