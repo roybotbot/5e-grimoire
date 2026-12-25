@@ -20,4 +20,9 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    // Ported Signal components export variant helpers beside components.
+    files: ['src/components/ui/signal-*.tsx'],
+    rules: { 'react-refresh/only-export-components': 'off' },
+  },
 ])

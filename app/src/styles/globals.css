@@ -1,35 +1,28 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "./signal.css";
 
-@font-face {
-  font-family: "Inter";
-  src: url("/fonts/Inter-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "DM Sans";
-  src: url("/fonts/DMSans-Variable.woff2") format("woff2");
-  font-weight: 100 900;
-  font-display: swap;
-}
-
-:root {
-  --bg-desktop: #121212;
-  --bg-base: #1a1a1a;
-  --bg-panel: #202020;
-  --bg-raised: #2b2b2b;
-  --border-subtle: #3a3a3a;
-  --border-strong: #4a4a4a;
-  --text-primary: #f2ede4;
-  --text-secondary: #c8c3b8;
-  --text-muted: #9a9488;
-  --text-disabled: #7a756c;
-  --accent-primary: #2b5ca6;
-  --accent-warning: #e8a820;
-  --accent-danger: #d94032;
-  --accent-success: #1a7a6d;
-  --accent-secondary: #6b3fa0;
+@theme {
+  --color-background: #ffffff;
+  --color-foreground: #000000;
+  --color-card: #ffffff;
+  --color-card-foreground: #000000;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #000000;
+  --color-primary: #ff6600;
+  --color-primary-foreground: #000000;
+  --color-secondary: #d4d4d4;
+  --color-secondary-foreground: #000000;
+  --color-muted: #d4d4d4;
+  --color-muted-foreground: #000000;
+  --color-accent: #000000;
+  --color-accent-foreground: #ffffff;
+  --color-destructive: #000000;
+  --color-border: #000000;
+  --color-input: #000000;
+  --color-ring: #000000;
+  --font-mono: "SF Mono", "Fira Code", "Roboto Mono", ui-monospace, Menlo,
+    monospace;
 }
 
 html,
@@ -45,25 +38,21 @@ body,
 }
 
 body {
-  font-family: "Inter", system-ui, sans-serif;
-  background: var(--bg-desktop);
-  color: var(--text-primary);
-  font-size: 15px;
-  line-height: 1.6;
+  background: #ffffff;
+  color: #000000;
+  line-height: 1.5;
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-base);
+  background: #ffffff;
+  border-left: 1px solid #000000;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 2px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #5a5a5a;
+  background: #000000;
 }
 
 @keyframes slideIn {

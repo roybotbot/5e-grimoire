@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { useNavigate, useParams } from "react-router";
-import { Link } from "react-router";
 import { SearchBar } from "../ui/SearchBar";
+import { ListHeader } from "../ui/ListHeader";
+import { LoadingState, ErrorState } from "../ui/ViewState";
 import { useBestiaryStore } from "../../store/useBestiaryStore";
 import { useBestiaryFilters } from "../../hooks/useBestiaryFilters";
 import { useBestiarySearch } from "../../hooks/useBestiarySearch";
@@ -81,98 +82,22 @@ export function BestiaryListView() {
   }
 
   if (loading) {
-    return (
-      <div
-        className="flex flex-col items-center justify-center h-screen"
-        style={{ background: "var(--bg-base)" }}
-      >
-        <div
-          style={{
-            width: "32px",
-            height: "32px",
-            border: "3px solid var(--border-subtle)",
-            borderTopColor: "var(--accent-danger)",
-            borderRadius: "50%",
-            animation: "spin 0.7s linear infinite",
-          }}
-        />
-        <p style={{ color: "var(--text-muted)", marginTop: "12px" }}>
-          Loading bestiary…
-        </p>
-        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-      </div>
-    );
+    return <LoadingState label="Loading bestiary" />;
   }
 
   if (error) {
-    return (
-      <div
-        className="flex flex-col items-center justify-center h-screen gap-3"
-        style={{ background: "var(--bg-base)" }}
-      >
-        <p style={{ color: "var(--accent-danger)" }}>{error}</p>
-        <button
-          type="button"
-          onClick={() => loadMonsters()}
-          className="px-3 py-1.5 rounded-[2px] text-[13px] cursor-pointer"
-          style={{
-            background: "var(--bg-panel)",
-            border: "1px solid var(--border-subtle)",
-            color: "var(--text-primary)",
-          }}
-        >
-          Retry
-        </button>
-      </div>
-    );
+    return <ErrorState message={error} onRetry={() => loadMonsters()} />;
   }
 
   return (
-    <div
-      className="flex flex-col h-screen overflow-hidden"
-      style={{ background: "var(--bg-base)" }}
-    >
-      {/* Header bar */}
-      <div
-        className="flex items-center justify-between px-4 flex-shrink-0"
-        style={{
-          height: "48px",
-          background: "var(--bg-base)",
-          borderBottom: "1px solid var(--border-subtle)",
-        }}
-      >
-        <div className="flex items-center gap-2">
-          <Link
-            to="/"
-            style={{
-              color: "var(--text-secondary)",
-              fontSize: "18px",
-              textDecoration: "none",
-              padding: "4px",
-            }}
-            aria-label="Back to home"
-          >
-            ←
-          </Link>
-          <span
-            style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontWeight: 600,
-              fontSize: "18px",
-              color: "var(--text-primary)",
-            }}
-          >
-            Bestiary
-          </span>
-        </div>
-
-        <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>
-          {results.length.toLocaleString()} creatures
-        </span>
-      </div>
+    <div className="flex h-screen flex-col overflow-hidden bg-white text-black">
+      <ListHeader
+        title="Bestiary"
+        count={`${results.length.toLocaleString()} creatures`}
+      />
 
       {/* Search */}
-      <SearchBar query={query} onQueryChange={setQuery} placeholder="Search creatures..." accentColor="var(--accent-danger)" />
+      <SearchBar query={query} onQueryChange={setQuery} placeholder="Search creatures..." />
 
       {/* Filters */}
       <BestiaryFilters

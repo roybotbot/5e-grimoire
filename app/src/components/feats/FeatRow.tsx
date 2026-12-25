@@ -7,7 +7,7 @@ interface FeatRowProps {
   even: boolean;
 }
 
-export function FeatRow({ feat, selected, onClick, even }: FeatRowProps) {
+export function FeatRow({ feat, selected, onClick }: FeatRowProps) {
   const prereqText = feat.prerequisite
     ? feat.prerequisite.length > 30
       ? feat.prerequisite.slice(0, 30) + "…"
@@ -18,51 +18,28 @@ export function FeatRow({ feat, selected, onClick, even }: FeatRowProps) {
     <button
       type="button"
       onClick={onClick}
-      className="group w-full flex items-center gap-3 px-4 text-left"
-      style={{
-        height: "36px",
-        background: selected
-          ? "var(--bg-panel)"
-          : even
-          ? "rgba(136,136,136,0.094)"
-          : "transparent",
-        borderLeft: selected ? "2px solid var(--accent-primary)" : "2px solid transparent",
-        paddingLeft: "14px",
-        flexShrink: 0,
-        cursor: "pointer",
-      }}
+      aria-current={selected ? "true" : undefined}
+      className={`group flex h-11 w-full flex-shrink-0 cursor-pointer items-center gap-3 border-b border-black border-l-2 px-4 text-left transition-colors duration-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black ${
+        selected
+          ? "border-l-black bg-[#ff6600]"
+          : `border-l-transparent hover:bg-[#d4d4d4]`
+      }`}
     >
-      {/* Name */}
-      <span
-        className="flex-1 truncate"
-        style={{
-          fontSize: "13px",
-          fontWeight: 700,
-          color: "var(--text-primary)",
-        }}
-      >
-        {feat.name}
-      </span>
+      <span className="flex-1 truncate text-[18.7px] font-bold">{feat.name}</span>
 
       {/* Desktop metadata: category + prerequisite */}
-      <span
-        className="hidden sm:flex items-center gap-2"
-        style={{ fontSize: "11px", color: "var(--text-secondary)", flexShrink: 0 }}
-      >
-        <span>{feat.categoryDisplay}</span>
+      <span className="hidden flex-shrink-0 items-center gap-2 text-[15.8px] sm:flex">
+        <span className="uppercase tracking-[0.12em]">{feat.categoryDisplay}</span>
         {prereqText && (
           <>
-            <span style={{ color: "var(--border-strong)" }}>·</span>
-            <span style={{ color: "var(--text-muted)" }}>{prereqText}</span>
+            <span aria-hidden="true">/</span>
+            <span>{prereqText}</span>
           </>
         )}
       </span>
 
       {/* Mobile metadata: category only */}
-      <span
-        className="sm:hidden"
-        style={{ fontSize: "11px", color: "var(--text-muted)", flexShrink: 0 }}
-      >
+      <span className="flex-shrink-0 text-[15.8px] uppercase tracking-[0.12em] sm:hidden">
         {feat.categoryDisplay}
       </span>
     </button>

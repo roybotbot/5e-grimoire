@@ -59,10 +59,7 @@ export function ClassList({ classes, selectedId, onSelect }: ClassListProps) {
 
   if (classes.length === 0) {
     return (
-      <div
-        className="flex-1 flex items-center justify-center overflow-y-auto"
-        style={{ color: "var(--text-muted)", fontSize: "14px" }}
-      >
+      <div className="flex flex-1 items-center justify-center overflow-y-auto text-[15.8px] uppercase tracking-[0.12em]">
         No classes match your search
       </div>
     );

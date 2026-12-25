@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import { Link } from "react-router";
 import { useSpellStore } from "../../store/useSpellStore";
 import { useSavedSpellsStore } from "../../store/useSavedSpellsStore";
 import { useSpellFilters } from "../../hooks/useSpellFilters";
@@ -10,6 +9,10 @@ import { SpellFilters } from "./SpellFilters";
 import { SpellList } from "./SpellList";
 import { SpellDetail } from "./SpellDetail";
 import { ConfirmDialog } from "../ui/ConfirmDialog";
+import { ListHeader } from "../ui/ListHeader";
+import { LoadingState, ErrorState } from "../ui/ViewState";
+import { Toggle } from "../ui/Toggle";
+import { Button } from "../ui/signal-button";
 
 export function SpellListView() {
   const navigate = useNavigate();
@@ -87,161 +90,41 @@ export function SpellListView() {
   }
 
   if (loading) {
-    return (
-      <div
-        className="flex flex-col items-center justify-center h-screen"
-        style={{ background: "var(--bg-base)" }}
-      >
-        <div
-          style={{
-            width: "32px",
-            height: "32px",
-            border: "3px solid var(--border-subtle)",
-            borderTopColor: "var(--accent-primary)",
-            borderRadius: "50%",
-            animation: "spin 0.7s linear infinite",
-          }}
-        />
-        <p style={{ color: "var(--text-muted)", marginTop: "12px" }}>
-          Loading spells…
-        </p>
-        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-      </div>
-    );
+    return <LoadingState label="Loading spells" />;
   }
 
   if (error) {
-    return (
-      <div
-        className="flex flex-col items-center justify-center h-screen gap-3"
-        style={{ background: "var(--bg-base)" }}
-      >
-        <p style={{ color: "var(--accent-danger)" }}>{error}</p>
-        <button
-          type="button"
-          onClick={() => loadSpells()}
-          className="px-3 py-1.5 rounded-[2px] text-[13px] cursor-pointer"
-          style={{
-            background: "var(--bg-panel)",
-            border: "1px solid var(--border-subtle)",
-            color: "var(--text-primary)",
-          }}
-        >
-          Retry
-        </button>
-      </div>
-    );
+    return <ErrorState message={error} onRetry={() => loadSpells()} />;
   }
 
   return (
-    <div
-      className="flex flex-col h-screen overflow-hidden"
-      style={{ background: "var(--bg-base)" }}
-    >
-      {/* Header bar */}
-      <div
-        className="flex items-center justify-between px-4 flex-shrink-0"
-        style={{
-          height: "48px",
-          background: "var(--bg-base)",
-          borderBottom: "1px solid var(--border-subtle)",
-        }}
-      >
-        <div className="flex items-center gap-2">
-          <Link
-            to="/"
-            style={{
-              color: "var(--text-secondary)",
-              fontSize: "18px",
-              textDecoration: "none",
-              padding: "4px",
-            }}
-            aria-label="Back to home"
-          >
-            ←
-          </Link>
-          <span
-            style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontWeight: 600,
-              fontSize: "18px",
-              color: "var(--text-primary)",
-            }}
-          >
-            Spells
-          </span>
-
-          {/* All / Saved toggle */}
-          <div className="flex items-center ml-2" style={{ gap: "2px" }}>
-            <button
-              type="button"
-              onClick={() => setShowSaved(false)}
-              className="px-2 py-0.5 text-[11px] font-medium border rounded-[2px] cursor-pointer transition-colors duration-[120ms]"
-              style={{
-                background: !showSaved ? "var(--accent-primary)" : "var(--bg-panel)",
-                border: !showSaved
-                  ? "1px solid var(--accent-primary)"
-                  : "1px solid var(--border-subtle)",
-                color: !showSaved ? "var(--text-primary)" : "var(--text-secondary)",
-              }}
-            >
-              All
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowSaved(true)}
-              className="flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium border rounded-[2px] cursor-pointer transition-colors duration-[120ms]"
-              style={{
-                background: showSaved ? "var(--accent-primary)" : "var(--bg-panel)",
-                border: showSaved
-                  ? "1px solid var(--accent-primary)"
-                  : "1px solid var(--border-subtle)",
-                color: showSaved ? "var(--text-primary)" : "var(--text-secondary)",
-              }}
-            >
-              Saved
-              {savedIds.length > 0 && (
-                <span
-                  className="px-1 rounded-[2px] text-[10px] font-bold"
-                  style={{
-                    background: showSaved
-                      ? "rgba(255,255,255,0.2)"
-                      : "var(--accent-primary)",
-                    color: "var(--text-primary)",
-                  }}
-                >
-                  {savedIds.length}
-                </span>
-              )}
-            </button>
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {/* Clear All button — shown in saved view when there are saved spells */}
-          {showSaved && savedIds.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setShowClearConfirm(true)}
-              className="px-2 py-0.5 rounded-[2px] cursor-pointer hover:bg-[var(--bg-panel)] transition-colors duration-[120ms]"
-              style={{
-                fontSize: "11px",
-                color: "var(--accent-danger)",
-                border: "1px solid var(--accent-danger)",
-                background: "transparent",
-              }}
-            >
+    <div className="flex h-screen flex-col overflow-hidden bg-white">
+      <ListHeader
+        title="Spells"
+        count={
+          showSaved
+            ? `${results.length.toLocaleString()} saved`
+            : `${results.length.toLocaleString()} spells`
+        }
+        actions={
+          // Clear All is shown in saved view when there are saved spells
+          showSaved && savedIds.length > 0 ? (
+            <Button variant="outline" size="xs" onClick={() => setShowClearConfirm(true)}>
               Clear All
-            </button>
-          )}
-
-          <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>
-            {showSaved
-              ? `${results.length.toLocaleString()} saved`
-              : `${results.length.toLocaleString()} spells`}
-          </span>
+            </Button>
+          ) : undefined
+        }
+      >
+        {/* All / Saved toggle */}
+        <div className="flex items-center gap-1">
+          <Toggle label="All" active={!showSaved} onClick={() => setShowSaved(false)} />
+          <Toggle
+            label={savedIds.length > 0 ? `Saved ${savedIds.length}` : "Saved"}
+            active={showSaved}
+            onClick={() => setShowSaved(true)}
+          />
         </div>
-      </div>
+      </ListHeader>
 
       {/* Search */}
       <SearchBar query={query} onQueryChange={setQuery} placeholder="Search spells..." />

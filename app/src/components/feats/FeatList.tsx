@@ -59,10 +59,7 @@ export function FeatList({ feats, selectedId, onSelect }: FeatListProps) {
 
   if (feats.length === 0) {
     return (
-      <div
-        className="flex-1 flex items-center justify-center overflow-y-auto"
-        style={{ color: "var(--text-muted)", fontSize: "14px" }}
-      >
+      <div className="flex flex-1 items-center justify-center overflow-y-auto bg-white text-[15.8px] uppercase tracking-[0.12em]">
         No feats match your filters
       </div>
     );

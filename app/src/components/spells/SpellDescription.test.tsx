@@ -4,10 +4,10 @@ import { MemoryRouter } from "react-router";
 import { SpellDescription } from "./SpellDescription";
 import type { SpellEntry } from "../../data/spellTypes";
 
-function renderDesc(entries: SpellEntry[], schoolColor?: string) {
+function renderDesc(entries: SpellEntry[]) {
   return render(
     <MemoryRouter>
-      <SpellDescription entries={entries} schoolColor={schoolColor} />
+      <SpellDescription entries={entries} />
     </MemoryRouter>
   );
 }
@@ -27,7 +27,7 @@ describe("SpellDescription", () => {
         entries: ["This is the special effect description."],
       },
     ];
-    renderDesc(entries, "#ff0000");
+    renderDesc(entries);
     expect(screen.getByText("Special Effect")).toBeInTheDocument();
     expect(screen.getByText("This is the special effect description.")).toBeInTheDocument();
   });
@@ -91,7 +91,7 @@ describe("SpellDescription", () => {
     expect(screen.getByText("20 ft")).toBeInTheDocument();
   });
 
-  it("applies schoolColor to entries-type header", () => {
+  it("styles entries-type header as a monochrome label", () => {
     const entries: SpellEntry[] = [
       {
         type: "entries",
@@ -99,8 +99,9 @@ describe("SpellDescription", () => {
         entries: ["A burst of energy."],
       },
     ];
-    renderDesc(entries, "#aa2200");
+    renderDesc(entries);
     const header = screen.getByText("Evocation Burst");
-    expect(header).toHaveStyle({ color: "#aa2200" });
+    expect(header).toHaveClass("uppercase", "font-semibold");
+    expect(header.getAttribute("style")).toBeNull();
   });
 });

@@ -28,17 +28,11 @@ export function FeatFilters({
 
   return (
     <div
-      className="px-4 py-2 flex flex-col gap-1.5 border-b flex-shrink-0"
-      style={{
-        borderColor: "var(--border-subtle)",
-        background: "var(--bg-base)",
-        position: "relative",
-        zIndex: 10,
-      }}
+      className="relative z-10 flex flex-shrink-0 flex-col gap-1.5 border-b border-black bg-white px-4 py-2"
     >
       {/* Row: Category pills + prerequisite toggle + source dropdown + clear */}
       <div className="flex items-center gap-2 flex-wrap">
-        <span style={{ fontSize: "11px", color: "var(--text-muted)", minWidth: "44px" }}>
+        <span className="min-w-[44px] text-[13px] font-semibold uppercase tracking-[0.14em]">
           Category
         </span>
         <div className="flex items-center gap-1 flex-wrap">
@@ -77,7 +71,7 @@ export function FeatFilters({
           <button
             type="button"
             onClick={onClearAll}
-            className="ml-auto px-2 py-0.5 text-[11px] font-medium border rounded-[2px] border-[var(--accent-danger)] text-[var(--accent-danger)] bg-transparent hover:bg-[var(--bg-panel)] cursor-pointer"
+            className="ml-auto h-7 cursor-pointer border border-black bg-white px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 hover:bg-[#d4d4d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
           >
             Clear All
           </button>

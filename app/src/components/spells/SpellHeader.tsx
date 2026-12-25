@@ -1,4 +1,5 @@
 import { getSchoolColor } from "../../data/schoolColors";
+import { SchoolMark } from "./SchoolMark";
 
 interface SpellHeaderProps {
   name: string;
@@ -16,67 +17,33 @@ function levelOrdinal(level: number): string {
 }
 
 export function SpellHeader({ name, level, schoolIndex, schoolName }: SpellHeaderProps) {
-  const schoolColor = getSchoolColor(schoolIndex);
-  const levelCircle = level === 0 ? "C" : String(level);
+  const levelBox = level === 0 ? "C" : String(level);
   const levelLabel = levelOrdinal(level);
 
   return (
-    <div style={{ background: schoolColor, width: "100%" }}>
-      {/* Top row: name + level circle */}
-      <div className="flex items-start justify-between px-4 pt-4 pb-2">
-        <h2
-          style={{
-            fontFamily: "'DM Sans', sans-serif",
-            fontWeight: 700,
-            fontSize: "22px",
-            color: "#FAF8F4",
-            textTransform: "uppercase",
-            margin: 0,
-            flex: 1,
-            paddingRight: "12px",
-          }}
-        >
+    <div className="w-full border-b border-black bg-white">
+      <div
+        aria-hidden="true"
+        style={{ background: getSchoolColor(schoolIndex) }}
+        className="h-2 w-full border-b border-black"
+      />
+      <div className="flex items-start justify-between px-4 pb-2 pt-4">
+        <h2 className="m-0 flex-1 pr-3 text-[31.7px] font-semibold uppercase leading-tight tracking-[0.04em]">
           {name}
         </h2>
 
-        {/* Level circle */}
+        {/* Level box */}
         <div
-          style={{
-            width: "36px",
-            height: "36px",
-            borderRadius: "50%",
-            background: "#FFFFFF",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            flexShrink: 0,
-          }}
+          aria-label={levelLabel}
+          className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-[2px] border-[1.5px] border-black text-[25.9px] font-semibold"
         >
-          <span
-            style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontWeight: 700,
-              fontSize: "18px",
-              color: "#1A1A1A",
-            }}
-          >
-            {levelCircle}
-          </span>
+          {levelBox}
         </div>
       </div>
 
-      {/* Subtitle: level label + school name */}
-      <div className="px-4 pb-3 flex items-center gap-1.5">
-        <span style={{ color: schoolColor, fontSize: "10px" }}>●</span>
-        <span
-          style={{
-            fontSize: "11px",
-            color: "#FAF8F4",
-            textTransform: "uppercase",
-            letterSpacing: "0.1em",
-            opacity: 0.85,
-          }}
-        >
+      <div className="flex items-center gap-2 px-4 pb-3">
+        <SchoolMark schoolIndex={schoolIndex} title={schoolName} />
+        <span className="text-[15.8px] uppercase tracking-[0.12em]">
           {levelLabel} · {schoolName}
         </span>
       </div>

@@ -26,8 +26,15 @@ export function MultiDropdown({
         setOpen(false);
       }
     }
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
     document.addEventListener("mousedown", handleMouseDown);
-    return () => document.removeEventListener("mousedown", handleMouseDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleMouseDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [open]);
 
   function toggleOption(option: string) {
@@ -42,29 +49,37 @@ export function MultiDropdown({
     <div ref={containerRef} className="relative inline-block">
       <button
         type="button"
+        aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="px-2 py-0.5 text-[11px] font-medium border rounded-[2px] bg-[var(--bg-panel)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-raised)] cursor-pointer flex items-center gap-1"
+        className={`h-7 px-2 border border-black rounded-[2px] font-mono text-[13px] font-semibold uppercase tracking-[0.14em] cursor-pointer flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
+          selected.length > 0
+            ? "bg-black text-white"
+            : "bg-white text-black hover:bg-[#d4d4d4]"
+        }`}
       >
         {label}
         {selected.length > 0 && (
-          <span className="ml-1 px-1 rounded bg-[var(--accent-primary)] text-[var(--text-primary)]">
+          <span className="ml-1 border border-white px-1 tabular-nums">
             {selected.length}
           </span>
         )}
-        <span className="ml-1">▾</span>
+        <span aria-hidden="true" className="ml-1">
+          {open ? "▴" : "▾"}
+        </span>
       </button>
 
       {open && (
-        <div className="absolute top-full left-0 mt-1 z-50 bg-[var(--bg-panel)] border border-[var(--border-subtle)] max-h-[240px] overflow-y-auto min-w-[140px]">
+        <div className="absolute top-full left-0 mt-1 z-50 bg-white border border-black shadow-[3px_3px_0_rgba(0,0,0,0.16)] max-h-[240px] overflow-y-auto min-w-[160px]">
           {options.map((option) => (
             <label
               key={option}
-              className="flex items-center gap-2 px-3 py-1 text-[12px] cursor-pointer hover:bg-[var(--bg-raised)]"
+              className="flex items-center gap-2 px-3 py-1.5 text-[15.8px] cursor-pointer hover:bg-black hover:text-white"
             >
               <input
                 type="checkbox"
                 checked={selected.includes(option)}
                 onChange={() => toggleOption(option)}
+                className="accent-black"
               />
               {option}
             </label>

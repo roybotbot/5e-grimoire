@@ -27,12 +27,11 @@ export function SpeciesFilters({
 
   return (
     <div
-      className="px-4 py-2 flex flex-col gap-1.5 border-b flex-shrink-0"
-      style={{ borderColor: "var(--border-subtle)", background: "var(--bg-base)", position: "relative", zIndex: 10 }}
+      className="relative z-10 flex flex-shrink-0 flex-col gap-1.5 border-b border-black bg-white px-4 py-2"
     >
       {/* Row: Size pills | Darkvision toggle | Source dropdown | Clear All */}
       <div className="flex items-center gap-2 flex-wrap">
-        <span style={{ fontSize: "11px", color: "var(--text-muted)", minWidth: "32px" }}>
+        <span className="min-w-8 text-[13px] font-semibold uppercase tracking-[0.14em]">
           Size
         </span>
         <div className="flex items-center gap-1 flex-wrap">
@@ -46,10 +45,7 @@ export function SpeciesFilters({
           ))}
         </div>
 
-        <div
-          className="w-px self-stretch"
-          style={{ background: "var(--border-subtle)" }}
-        />
+        <div className="w-px self-stretch bg-black" aria-hidden="true" />
 
         <Toggle
           label="Darkvision"
@@ -68,7 +64,7 @@ export function SpeciesFilters({
           <button
             type="button"
             onClick={onClearAll}
-            className="ml-auto px-2 py-0.5 text-[11px] font-medium border rounded-[2px] border-[var(--accent-danger)] text-[var(--accent-danger)] bg-transparent hover:bg-[var(--bg-panel)] cursor-pointer"
+            className="ml-auto min-h-7 cursor-pointer border border-black bg-white px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
           >
             Clear All
           </button>

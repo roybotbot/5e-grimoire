@@ -10,41 +10,25 @@ import { renderTaggedText } from "../../data/tagRenderer";
 
 interface SpellDescriptionProps {
   entries: SpellEntry[];
-  schoolColor?: string;
 }
 
 // ── Sub-renderers ─────────────────────────────────────────────────────────────
 
-function renderEntriesBlock(
-  entry: SpellEntryEntries,
-  schoolColor: string | undefined,
-  key: React.Key
-) {
+function renderEntriesBlock(entry: SpellEntryEntries, key: React.Key) {
   return (
     <div key={key} className="flex flex-col gap-2">
-      <p
-        style={{
-          fontSize: "13px",
-          fontWeight: 600,
-          color: schoolColor ?? "var(--text-primary)",
-          margin: 0,
-        }}
-      >
+      <p className="m-0 text-[13px] font-semibold uppercase tracking-[0.14em]">
         {entry.name}
       </p>
-      <SpellDescription entries={entry.entries} schoolColor={schoolColor} />
+      <SpellDescription entries={entry.entries} />
     </div>
   );
 }
 
-function renderListItem(
-  item: string | SpellEntryItem,
-  idx: number,
-  schoolColor: string | undefined
-) {
+function renderListItem(item: string | SpellEntryItem, idx: number) {
   if (typeof item === "string") {
     return (
-      <li key={idx} style={{ fontSize: "15px", color: "var(--text-primary)", lineHeight: 1.6 }}>
+      <li key={idx} className="text-[18.7px] leading-relaxed">
         {renderTaggedText(item)}
       </li>
     );
@@ -52,10 +36,8 @@ function renderListItem(
 
   // Named item: type === "item"
   return (
-    <li key={idx} style={{ fontSize: "15px", color: "var(--text-primary)", lineHeight: 1.6 }}>
-      <span style={{ fontWeight: 600, color: schoolColor ?? "var(--text-primary)" }}>
-        {item.name}
-      </span>{" "}
+    <li key={idx} className="text-[18.7px] leading-relaxed">
+      <span className="font-semibold">{item.name}</span>{" "}
       {item.entries.map((e) =>
         typeof e === "string" ? renderTaggedText(e) : null
       )}
@@ -63,31 +45,19 @@ function renderListItem(
   );
 }
 
-function renderList(
-  entry: SpellEntryList,
-  schoolColor: string | undefined,
-  key: React.Key
-) {
+function renderList(entry: SpellEntryList, key: React.Key) {
   return (
-    <ul key={key} className="flex flex-col gap-1 pl-5 list-disc">
-      {entry.items.map((item, idx) => renderListItem(item, idx, schoolColor))}
+    <ul key={key} className="flex list-disc flex-col gap-1 pl-5">
+      {entry.items.map((item, idx) => renderListItem(item, idx))}
     </ul>
   );
 }
 
 function renderTable(entry: SpellEntryTable, key: React.Key) {
   return (
-    <table key={key} style={{ width: "100%", borderCollapse: "collapse" }}>
+    <table key={key} className="w-full border-collapse border border-black">
       {entry.caption && (
-        <caption
-          style={{
-            fontSize: "13px",
-            fontWeight: 600,
-            color: "var(--text-secondary)",
-            textAlign: "left",
-            paddingBottom: "4px",
-          }}
-        >
+        <caption className="pb-1 text-left text-[13px] font-semibold uppercase tracking-[0.14em]">
           {entry.caption}
         </caption>
       )}
@@ -96,14 +66,7 @@ function renderTable(entry: SpellEntryTable, key: React.Key) {
           {entry.colLabels.map((label, i) => (
             <th
               key={i}
-              style={{
-                fontSize: "13px",
-                fontWeight: 600,
-                color: "var(--text-secondary)",
-                borderBottom: "1px solid var(--border-subtle)",
-                textAlign: "left",
-                padding: "4px 8px 4px 0",
-              }}
+              className="border-b border-black bg-[#d4d4d4] px-2 py-1 text-left text-[13px] font-semibold uppercase tracking-[0.12em]"
             >
               {label}
             </th>
@@ -116,12 +79,7 @@ function renderTable(entry: SpellEntryTable, key: React.Key) {
             {row.map((cell, ci) => (
               <td
                 key={ci}
-                style={{
-                  fontSize: "13px",
-                  color: "var(--text-primary)",
-                  borderBottom: "1px solid var(--border-subtle)",
-                  padding: "4px 8px 4px 0",
-                }}
+                className="border-b border-black/30 px-2 py-1 text-[18.7px] tabular-nums"
               >
                 {renderTaggedText(cell)}
               </td>
@@ -135,21 +93,13 @@ function renderTable(entry: SpellEntryTable, key: React.Key) {
 
 // ── Main component ────────────────────────────────────────────────────────────
 
-export function SpellDescription({ entries, schoolColor }: SpellDescriptionProps) {
+export function SpellDescription({ entries }: SpellDescriptionProps) {
   return (
     <div className="flex flex-col gap-3">
       {entries.map((entry, idx) => {
         if (typeof entry === "string") {
           return (
-            <p
-              key={idx}
-              style={{
-                fontSize: "15px",
-                color: "var(--text-primary)",
-                lineHeight: 1.6,
-                margin: 0,
-              }}
-            >
+            <p key={idx} className="m-0 text-[18.7px] leading-relaxed">
               {renderTaggedText(entry)}
             </p>
           );
@@ -157,9 +107,9 @@ export function SpellDescription({ entries, schoolColor }: SpellDescriptionProps
 
         switch (entry.type) {
           case "entries":
-            return renderEntriesBlock(entry, schoolColor, idx);
+            return renderEntriesBlock(entry, idx);
           case "list":
-            return renderList(entry, schoolColor, idx);
+            return renderList(entry, idx);
           case "table":
             return renderTable(entry, idx);
           default:

@@ -10,13 +10,10 @@ export function Toggle({ label, active, onClick, title }: ToggleProps) {
     <button
       type="button"
       title={title}
+      aria-pressed={active}
       onClick={onClick}
-      className={`px-2 py-0.5 text-[11px] font-medium border rounded-[2px] transition-colors duration-[120ms] cursor-pointer
-        ${
-          active
-            ? "active bg-[var(--accent-primary)] border-[var(--accent-primary)] text-[var(--text-primary)]"
-            : "bg-[var(--bg-panel)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-raised)]"
-        }`}
+      className={`h-7 px-2 border border-black rounded-[2px] font-mono text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black
+        ${active ? "active bg-black text-white" : "bg-white text-black hover:bg-[#d4d4d4]"}`}
     >
       {label}
     </button>

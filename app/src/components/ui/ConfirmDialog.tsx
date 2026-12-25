@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Button } from "./signal-button";
 
 interface ConfirmDialogProps {
   message: string;
@@ -18,46 +19,24 @@ export function ConfirmDialog({ message, onConfirm, onCancel }: ConfirmDialogPro
   }, [onCancel]);
 
   return (
-    <div
-      className="fixed inset-0 z-[60] flex items-center justify-center"
-      style={{ background: "rgba(0,0,0,0.6)" }}
-    >
+    <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60">
       <div
-        className="p-6 max-w-sm w-full mx-4 rounded-[2px]"
-        style={{
-          background: "var(--bg-panel)",
-          border: "1px solid var(--border-subtle)",
-        }}
+        role="alertdialog"
+        aria-modal="true"
+        aria-label="Confirm"
+        className="mx-4 w-full max-w-sm border-[1.5px] border-black bg-white shadow-[3px_3px_0_rgba(0,0,0,0.16)]"
       >
-        <p style={{ fontSize: "15px", color: "var(--text-primary)", margin: 0 }}>
-          {message}
-        </p>
-
-        <div className="flex gap-3 mt-4">
-          <button
-            type="button"
-            onClick={onCancel}
-            className="flex-1 px-3 py-1.5 rounded-[2px] cursor-pointer text-[13px]"
-            style={{
-              background: "var(--bg-panel)",
-              border: "1px solid var(--border-subtle)",
-              color: "var(--text-secondary)",
-            }}
-          >
+        <div className="border-b border-black bg-black px-4 py-2 text-[13px] uppercase tracking-[0.14em] text-white">
+          Confirm action
+        </div>
+        <p className="m-0 p-4 text-[18.7px]">{message}</p>
+        <div className="flex gap-2 border-t border-black p-4">
+          <Button variant="outline" className="flex-1" onClick={onCancel}>
             Cancel
-          </button>
-          <button
-            type="button"
-            onClick={onConfirm}
-            className="flex-1 px-3 py-1.5 rounded-[2px] cursor-pointer text-[13px]"
-            style={{
-              background: "var(--accent-danger)",
-              border: "1px solid var(--accent-danger)",
-              color: "var(--text-primary)",
-            }}
-          >
+          </Button>
+          <Button variant="default" className="flex-1" onClick={onConfirm}>
             Confirm
-          </button>
+          </Button>
         </div>
       </div>
     </div>

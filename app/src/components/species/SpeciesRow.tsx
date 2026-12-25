@@ -12,37 +12,12 @@ export function SpeciesRow({ species, selected, onClick, even }: SpeciesRowProps
     <button
       type="button"
       onClick={onClick}
-      className="group w-full flex items-center gap-3 px-4 text-left"
-      style={{
-        height: "36px",
-        background: selected
-          ? "var(--bg-panel)"
-          : even
-          ? "rgba(136,136,136,0.094)"
-          : "transparent",
-        borderLeft: selected ? `2px solid var(--accent-primary)` : "2px solid transparent",
-        paddingLeft: selected ? "14px" : "14px",
-        flexShrink: 0,
-        cursor: "pointer",
-      }}
+      aria-current={selected ? "true" : undefined}
+      className={`group flex h-11 w-full flex-shrink-0 cursor-pointer items-center gap-3 border-b border-black px-4 text-left transition-colors duration-100 ease-linear focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black ${selected ? 'bg-[#ff6600] text-black' : even ? 'bg-[#d4d4d4]/40 hover:bg-[#d4d4d4]' : 'bg-white hover:bg-[#d4d4d4]'}`}
     >
-      {/* Name */}
-      <span
-        className="flex-1 truncate"
-        style={{
-          fontSize: "13px",
-          fontWeight: 500,
-          color: "var(--text-primary)",
-        }}
-      >
-        {species.name}
-      </span>
+      <span className="flex-1 truncate text-[18.7px] font-medium">{species.name}</span>
 
-      {/* Desktop metadata */}
-      <span
-        className="hidden sm:flex items-center gap-2"
-        style={{ fontSize: "11px", color: "var(--text-secondary)", flexShrink: 0 }}
-      >
+      <span className="hidden flex-shrink-0 items-center gap-3 text-[15.8px] tabular-nums sm:flex">
         <span>{species.sizeDisplay}</span>
         <span>{species.speedDisplay}</span>
         {species.darkvision !== null && (
@@ -50,13 +25,7 @@ export function SpeciesRow({ species, selected, onClick, even }: SpeciesRowProps
         )}
       </span>
 
-      {/* Mobile metadata */}
-      <span
-        className="sm:hidden"
-        style={{ fontSize: "11px", color: "var(--text-muted)", flexShrink: 0 }}
-      >
-        {species.sizeDisplay}
-      </span>
+      <span className="flex-shrink-0 text-[15.8px] sm:hidden">{species.sizeDisplay}</span>
     </button>
   );
 }

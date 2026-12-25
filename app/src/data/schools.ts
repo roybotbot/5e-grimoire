@@ -24,3 +24,8 @@ export function getSchoolIndex(abbr: string): string {
 export function getSchoolDisplayAbbr(schoolIndex: string): string {
   return SCHOOL_DISPLAY_ABBR[schoolIndex] ?? schoolIndex.slice(0, 3);
 }
+
+/** Three-letter uppercase code, e.g. "EVO". Monochrome mark for a school. */
+export function getSchoolCode(schoolIndex: string): string {
+  return getSchoolDisplayAbbr(schoolIndex).toUpperCase();
+}

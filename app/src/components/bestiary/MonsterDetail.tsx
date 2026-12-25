@@ -1,8 +1,24 @@
 import { useEffect } from "react";
 import type { MonsterData, MonsterFeature } from "../../data/bestiaryTypes";
 import { SpellDescription } from "../spells/SpellDescription";
-
-const ACCENT = "var(--accent-danger)";
+import { Badge } from "../ui/signal-badge";
+import {
+  InstrumentPanel,
+  InstrumentPanelContent,
+  InstrumentPanelFooter,
+  InstrumentPanelHeader,
+  InstrumentPanelLabel,
+  InstrumentPanelTitle,
+} from "../ui/signal-instrument-panel";
+import {
+  Readout,
+  ReadoutBody,
+  ReadoutHeader,
+  ReadoutKey,
+  ReadoutRow,
+  ReadoutValue,
+} from "../ui/signal-readout";
+import { SpecCell, SpecGrid, SpecLabel, SpecValue } from "../ui/signal-spec-grid";
 
 interface MonsterDetailProps {
   monster: MonsterData;
@@ -32,23 +48,12 @@ function abilityModifier(score: number): string {
 function PropRow({ label, value }: { label: string; value: string }) {
   if (!value) return null;
   return (
-    <div style={{ fontSize: "13px", lineHeight: 1.6 }}>
-      <span style={{ color: ACCENT, fontWeight: 700 }}>{label}: </span>
-      <span style={{ color: "var(--text-secondary)" }}>{value}</span>
-    </div>
-  );
-}
-
-function SectionDivider() {
-  return (
-    <div
-      style={{
-        height: "2px",
-        background: ACCENT,
-        margin: "10px 0",
-        opacity: 0.6,
-      }}
-    />
+    <ReadoutRow>
+      <ReadoutKey>{label}</ReadoutKey>
+      <ReadoutValue className="max-w-[28rem] text-right text-[15.8px] font-normal">
+        {value}
+      </ReadoutValue>
+    </ReadoutRow>
   );
 }
 
@@ -61,34 +66,19 @@ function FeatureSection({
 }) {
   if (!features || features.length === 0) return null;
   return (
-    <div className="flex flex-col gap-2">
-      <div
-        style={{
-          fontFamily: "'DM Sans', sans-serif",
-          fontWeight: 700,
-          fontSize: "15px",
-          color: ACCENT,
-          borderBottom: `1px solid ${ACCENT}`,
-          paddingBottom: "2px",
-        }}
-      >
+    <section className="flex flex-col gap-2">
+      <h2 className="m-0 border-b border-black pb-1 text-[13px] font-semibold uppercase tracking-[0.14em]">
         {title}
-      </div>
+      </h2>
       {features.map((feature, idx) => (
         <div key={idx} className="flex flex-col gap-1">
-          <span
-            style={{
-              fontSize: "13px",
-              fontWeight: 700,
-              color: "var(--text-primary)",
-            }}
-          >
-            {feature.name}
-          </span>
-          <SpellDescription entries={feature.entries} schoolColor={ACCENT} />
+          <span className="text-[18.7px] font-bold">{feature.name}</span>
+          <div className="text-[18.7px]">
+            <SpellDescription entries={feature.entries} />
+          </div>
         </div>
       ))}
-    </div>
+    </section>
   );
 }
 
@@ -117,233 +107,149 @@ export function MonsterDetail({
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [onClose, onPrev, onNext]);
 
+  const hasDefenses = [
+    monster.saves,
+    monster.skills,
+    monster.resist,
+    monster.immune,
+    monster.conditionImmune,
+    monster.senses,
+    monster.languages,
+  ].some(Boolean);
+
   return (
     <>
       {/* Backdrop (desktop only) */}
       <div
-        className="hidden lg:block fixed inset-0 z-40"
-        style={{ background: "rgba(0,0,0,0.5)" }}
+        className="fixed inset-0 z-40 hidden bg-black/50 lg:block"
         onClick={onClose}
       />
 
       {/* Panel */}
-      <div
-        className="fixed inset-y-0 right-0 z-50 w-full sm:w-[80%] lg:w-[65%] flex flex-col"
-        style={{
-          background: "var(--bg-base)",
-          borderLeft: "1px solid var(--border-subtle)",
-          animation: "slideIn 120ms ease-out",
-        }}
-      >
+      <div className="fixed inset-y-0 right-0 z-50 flex w-full flex-col border-l-[1.5px] border-black bg-white shadow-[-6px_0_0_0_#000] animate-[slideIn_120ms_linear] sm:w-[80%] lg:w-[65%]">
         {/* Top bar */}
-        <div
-          className="flex items-center justify-between px-4 flex-shrink-0"
-          style={{
-            height: "48px",
-            background: "var(--bg-base)",
-            borderBottom: "1px solid var(--border-subtle)",
-          }}
-        >
-          <div className="flex items-center gap-2 min-w-0">
+        <div className="flex h-12 flex-shrink-0 items-center justify-between border-b border-black px-4">
+          <div className="flex min-w-0 items-center gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="flex items-center justify-center cursor-pointer flex-shrink-0"
-              style={{
-                background: "none",
-                border: "none",
-                color: "var(--text-secondary)",
-                fontSize: "18px",
-                padding: "4px",
-              }}
+              className="flex h-7 flex-shrink-0 cursor-pointer items-center justify-center border border-black px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
               aria-label="Close"
             >
-              ←
+              ← Back
             </button>
-            <span
-              className="truncate"
-              style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontWeight: 600,
-                fontSize: "18px",
-                color: "var(--text-primary)",
-              }}
-            >
-              {monster.name}
-            </span>
+            <span className="truncate text-[23px] font-semibold">{monster.name}</span>
           </div>
 
-          {/* CR badge */}
-          <span
-            style={{
-              fontFamily: "monospace",
-              fontSize: "12px",
-              background: "var(--bg-raised)",
-              border: `1px solid ${ACCENT}`,
-              color: ACCENT,
-              padding: "2px 8px",
-              borderRadius: "2px",
-              fontWeight: 700,
-            }}
-          >
+          <Badge variant="outline" className="ml-2 flex-shrink-0">
             CR {monster.cr}
-          </span>
+          </Badge>
         </div>
 
         {/* Scrollable content */}
         <div className="flex-1 overflow-y-auto pb-8">
-          {/* Colored header band */}
-          <div
-            style={{
-              background: ACCENT,
-              padding: "12px 16px",
-            }}
-          >
-            <div
-              style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontWeight: 700,
-                fontSize: "22px",
-                color: "#fff",
-              }}
-            >
-              {monster.name}
-            </div>
-            <div
-              style={{
-                fontSize: "13px",
-                color: "rgba(255,255,255,0.85)",
-                fontStyle: "italic",
-                marginTop: "2px",
-              }}
-            >
-              {monster.sizeDisplay} {monster.typeDisplay}, {monster.alignment}
-            </div>
-          </div>
+          <InstrumentPanel className="m-4">
+            <InstrumentPanelHeader>
+              <div className="min-w-0">
+                <InstrumentPanelLabel>
+                  {monster.sizeDisplay} {monster.typeDisplay}, {monster.alignment}
+                </InstrumentPanelLabel>
+                <InstrumentPanelTitle className="text-[31.7px] leading-tight">
+                  {monster.name}
+                </InstrumentPanelTitle>
+              </div>
+            </InstrumentPanelHeader>
 
-          {/* Stat block content */}
-          <div className="px-4 pt-4 flex flex-col gap-3">
-            {/* Properties */}
-            <div className="flex flex-col gap-0.5">
-              <PropRow label="AC" value={monster.ac} />
-              <PropRow label="HP" value={monster.hp} />
-              <PropRow label="Speed" value={monster.speed} />
-            </div>
+            <InstrumentPanelContent className="flex flex-col gap-4">
+              {/* Core stats */}
+              <SpecGrid className="border border-black">
+                {monster.ac && (
+                  <SpecCell className="p-3">
+                    <SpecLabel>AC</SpecLabel>
+                    <SpecValue className="text-[18.7px]">{monster.ac}</SpecValue>
+                  </SpecCell>
+                )}
+                {monster.hp && (
+                  <SpecCell className="p-3">
+                    <SpecLabel>HP</SpecLabel>
+                    <SpecValue className="text-[18.7px]">{monster.hp}</SpecValue>
+                  </SpecCell>
+                )}
+                {monster.speed && (
+                  <SpecCell className="p-3">
+                    <SpecLabel>Speed</SpecLabel>
+                    <SpecValue className="text-[18.7px]">{monster.speed}</SpecValue>
+                  </SpecCell>
+                )}
+              </SpecGrid>
 
-            <SectionDivider />
+              {/* Ability scores */}
+              <SpecGrid className="!grid-cols-3 border border-black sm:!grid-cols-6">
+                {ABILITIES.map(({ key, label }) => {
+                  const score = monster.abilities[key];
+                  return (
+                    <SpecCell key={key} className="p-2 text-center">
+                      <SpecLabel>{label}</SpecLabel>
+                      <SpecValue className="text-[18.7px] font-semibold">
+                        {score}
+                      </SpecValue>
+                      <div className="text-[15.8px] tabular-nums">
+                        {abilityModifier(score)}
+                      </div>
+                    </SpecCell>
+                  );
+                })}
+              </SpecGrid>
 
-            {/* Ability scores grid */}
-            <div
-              className="grid"
-              style={{
-                gridTemplateColumns: "repeat(6, 1fr)",
-                textAlign: "center",
-                gap: "4px",
-              }}
-            >
-              {ABILITIES.map(({ key, label }) => {
-                const score = monster.abilities[key];
-                return (
-                  <div
-                    key={key}
-                    className="flex flex-col items-center"
-                    style={{ gap: "2px" }}
-                  >
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        fontWeight: 700,
-                        color: ACCENT,
-                      }}
-                    >
-                      {label}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: "14px",
-                        fontWeight: 600,
-                        color: "var(--text-primary)",
-                      }}
-                    >
-                      {score}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: "11px",
-                        color: "var(--text-secondary)",
-                      }}
-                    >
-                      {abilityModifier(score)}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
+              {/* Optional properties */}
+              {hasDefenses && (
+                <Readout>
+                  <ReadoutHeader>Properties</ReadoutHeader>
+                  <ReadoutBody>
+                    <PropRow label="Saving Throws" value={monster.saves} />
+                    <PropRow label="Skills" value={monster.skills} />
+                    <PropRow label="Damage Resistances" value={monster.resist} />
+                    <PropRow label="Damage Immunities" value={monster.immune} />
+                    <PropRow
+                      label="Condition Immunities"
+                      value={monster.conditionImmune}
+                    />
+                    <PropRow label="Senses" value={monster.senses} />
+                    <PropRow label="Languages" value={monster.languages} />
+                  </ReadoutBody>
+                </Readout>
+              )}
 
-            <SectionDivider />
-
-            {/* Optional properties */}
-            <div className="flex flex-col gap-0.5">
-              <PropRow label="Saving Throws" value={monster.saves} />
-              <PropRow label="Skills" value={monster.skills} />
-              <PropRow label="Damage Resistances" value={monster.resist} />
-              <PropRow label="Damage Immunities" value={monster.immune} />
-              <PropRow
-                label="Condition Immunities"
-                value={monster.conditionImmune}
+              {/* Feature sections */}
+              <FeatureSection title="Traits" features={monster.traits} />
+              <FeatureSection title="Actions" features={monster.actions} />
+              <FeatureSection title="Reactions" features={monster.reactions} />
+              <FeatureSection
+                title="Legendary Actions"
+                features={monster.legendaryActions}
               />
-              <PropRow label="Senses" value={monster.senses} />
-              <PropRow label="Languages" value={monster.languages} />
-            </div>
+            </InstrumentPanelContent>
 
-            <SectionDivider />
-
-            {/* Feature sections */}
-            <FeatureSection title="Traits" features={monster.traits} />
-            <FeatureSection title="Actions" features={monster.actions} />
-            <FeatureSection title="Reactions" features={monster.reactions} />
-            <FeatureSection
-              title="Legendary Actions"
-              features={monster.legendaryActions}
-            />
-
-            <SectionDivider />
-
-            {/* Footer */}
-            <div className="flex flex-col gap-2 pb-2">
-              <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>
+            <InstrumentPanelFooter className="flex flex-col gap-2 text-[15.8px]">
+              <div>
                 Source: {monster.source}
                 {monster.page ? ` p. ${monster.page}` : ""}
               </div>
 
               {monster.environment.length > 0 && (
-                <div className="flex items-center gap-1 flex-wrap">
-                  <span
-                    style={{
-                      fontSize: "11px",
-                      color: "var(--text-muted)",
-                      marginRight: "4px",
-                    }}
-                  >
-                    Environment:
+                <div className="flex flex-wrap items-center gap-1">
+                  <span className="mr-1 text-[13px] font-semibold uppercase tracking-[0.14em]">
+                    Environment
                   </span>
                   {monster.environment.map((env) => (
-                    <span
-                      key={env}
-                      className="px-2 py-0.5 rounded-[2px] text-[11px] font-medium"
-                      style={{
-                        background: "var(--bg-panel)",
-                        border: "1px solid var(--border-subtle)",
-                        color: "var(--text-secondary)",
-                      }}
-                    >
+                    <Badge key={env} variant="outline">
                       {env}
-                    </span>
+                    </Badge>
                   ))}
                 </div>
               )}
-            </div>
-          </div>
+            </InstrumentPanelFooter>
+          </InstrumentPanel>
         </div>
       </div>
     </>

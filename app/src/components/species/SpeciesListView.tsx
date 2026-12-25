@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { useNavigate, useParams } from "react-router";
-import { Link } from "react-router";
 import { SearchBar } from "../ui/SearchBar";
+import { ListHeader } from "../ui/ListHeader";
+import { LoadingState, ErrorState } from "../ui/ViewState";
 import { useSpeciesStore } from "../../store/useSpeciesStore";
 import { useSpeciesFilters } from "../../hooks/useSpeciesFilters";
 import { useSpeciesSearch } from "../../hooks/useSpeciesSearch";
@@ -69,95 +70,19 @@ export function SpeciesListView() {
   }
 
   if (loading) {
-    return (
-      <div
-        className="flex flex-col items-center justify-center h-screen"
-        style={{ background: "var(--bg-base)" }}
-      >
-        <div
-          style={{
-            width: "32px",
-            height: "32px",
-            border: "3px solid var(--border-subtle)",
-            borderTopColor: "var(--accent-primary)",
-            borderRadius: "50%",
-            animation: "spin 0.7s linear infinite",
-          }}
-        />
-        <p style={{ color: "var(--text-muted)", marginTop: "12px" }}>
-          Loading species…
-        </p>
-        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-      </div>
-    );
+    return <LoadingState label="Loading species" />;
   }
 
   if (error) {
-    return (
-      <div
-        className="flex flex-col items-center justify-center h-screen gap-3"
-        style={{ background: "var(--bg-base)" }}
-      >
-        <p style={{ color: "var(--accent-danger)" }}>{error}</p>
-        <button
-          type="button"
-          onClick={() => loadSpecies()}
-          className="px-3 py-1.5 rounded-[2px] text-[13px] cursor-pointer"
-          style={{
-            background: "var(--bg-panel)",
-            border: "1px solid var(--border-subtle)",
-            color: "var(--text-primary)",
-          }}
-        >
-          Retry
-        </button>
-      </div>
-    );
+    return <ErrorState message={error} onRetry={() => loadSpecies()} />;
   }
 
   return (
-    <div
-      className="flex flex-col h-screen overflow-hidden"
-      style={{ background: "var(--bg-base)" }}
-    >
-      {/* Header bar */}
-      <div
-        className="flex items-center justify-between px-4 flex-shrink-0"
-        style={{
-          height: "48px",
-          background: "var(--bg-base)",
-          borderBottom: "1px solid var(--border-subtle)",
-        }}
-      >
-        <div className="flex items-center gap-2">
-          <Link
-            to="/"
-            style={{
-              color: "var(--text-secondary)",
-              fontSize: "18px",
-              textDecoration: "none",
-              padding: "4px",
-            }}
-            aria-label="Back to home"
-          >
-            ←
-          </Link>
-          <span
-            style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontWeight: 600,
-              fontSize: "18px",
-              color: "var(--text-primary)",
-            }}
-          >
-            Species
-          </span>
-        </div>
-
-        <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>
-          {results.length.toLocaleString()} species
-        </span>
-      </div>
+    <div className="flex h-screen flex-col overflow-hidden bg-white">
+      <ListHeader
+        title="Species"
+        count={`${results.length.toLocaleString()} species`}
+      />
 
       {/* Search */}
       <SearchBar ref={searchInputRef} query={query} onQueryChange={setQuery} placeholder="Search species..." />

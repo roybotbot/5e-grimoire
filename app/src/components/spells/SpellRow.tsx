@@ -1,5 +1,5 @@
+import { getSchoolCode } from "../../data/schools";
 import { getSchoolColor } from "../../data/schoolColors";
-import { getSchoolDisplayAbbr } from "../../data/schools";
 import type { SpellData } from "../../data/spellTypes";
 import { useSavedSpellsStore } from "../../store/useSavedSpellsStore";
 
@@ -15,53 +15,32 @@ function levelLabel(level: number): string {
 }
 
 export function SpellRow({ spell, selected, onClick, even }: SpellRowProps) {
-  const schoolColor = getSchoolColor(spell.schoolIndex);
-  const schoolAbbr = getSchoolDisplayAbbr(spell.schoolIndex);
+  const schoolCode = getSchoolCode(spell.schoolIndex);
   const lvl = levelLabel(spell.level);
 
   const { isSaved, add, remove } = useSavedSpellsStore();
   const saved = isSaved(spell.id);
 
+  // Selection is carried by orange fill, a heavier left rule and aria-current.
+  const rowStyle = selected
+    ? "bg-[#ff6600] text-black border-l-4 border-l-black"
+    : `border-l-4 border-l-transparent hover:bg-[#d4d4d4] ${even ? "bg-[#d4d4d4]/40" : "bg-white"}`;
+
   return (
     <button
       type="button"
       onClick={onClick}
-      className="group w-full flex items-center gap-3 px-4 text-left"
-      style={{
-        height: "36px",
-        background: selected
-          ? "var(--bg-panel)"
-          : even
-          ? "rgba(136,136,136,0.094)"
-          : "transparent",
-        borderLeft: selected ? `2px solid var(--accent-primary)` : "2px solid transparent",
-        paddingLeft: selected ? "14px" : "14px",
-        flexShrink: 0,
-        cursor: "pointer",
-      }}
+      aria-current={selected ? "true" : undefined}
+      className={`group flex h-11 w-full flex-shrink-0 cursor-pointer items-center gap-3 border-b border-black/20 pl-3 pr-4 text-left transition-colors duration-100 ease-linear focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-black ${rowStyle}`}
     >
-      {/* School color dot */}
+      {/* School color dot; the code at the right carries the same information in text */}
       <span
-        style={{
-          width: "6px",
-          height: "6px",
-          borderRadius: "50%",
-          background: schoolColor,
-          flexShrink: 0,
-        }}
+        aria-hidden="true"
+        style={{ background: getSchoolColor(spell.schoolIndex) }}
+        className="size-2 flex-shrink-0 rounded-full border border-black"
       />
 
-      {/* Name */}
-      <span
-        className="flex-1 truncate"
-        style={{
-          fontSize: "13px",
-          fontWeight: 500,
-          color: "var(--text-primary)",
-        }}
-      >
-        {spell.name}
-      </span>
+      <span className="flex-1 truncate text-[18.7px] font-semibold">{spell.name}</span>
 
       {/* Save/unsave bookmark button */}
       <button
@@ -70,36 +49,25 @@ export function SpellRow({ spell, selected, onClick, even }: SpellRowProps) {
           e.stopPropagation();
           saved ? remove(spell.id) : add(spell.id);
         }}
-        className={`sm:${saved ? "opacity-100" : "opacity-0 group-hover:opacity-100"} px-1 cursor-pointer`}
-        style={{
-          background: "none",
-          border: "none",
-          fontSize: "14px",
-          color: saved ? "var(--accent-primary)" : "var(--text-muted)",
-          flexShrink: 0,
-        }}
+        className={`flex-shrink-0 cursor-pointer px-1 text-[20.2px] focus-visible:outline-2 focus-visible:outline-black ${
+          saved ? "opacity-100" : "opacity-60 group-hover:opacity-100"
+        }`}
         aria-label={saved ? "Unsave spell" : "Save spell"}
       >
         {saved ? "★" : "☆"}
       </button>
 
       {/* Desktop metadata */}
-      <span
-        className="hidden sm:flex items-center gap-2"
-        style={{ fontSize: "11px", color: "var(--text-secondary)", flexShrink: 0 }}
-      >
+      <span className="hidden flex-shrink-0 items-center gap-3 text-[15.8px] tabular-nums sm:flex">
         <span>{lvl}</span>
-        <span>{schoolAbbr}</span>
+        <span>{schoolCode}</span>
         <span>{spell.castingTime}</span>
         <span>{spell.range}</span>
       </span>
 
       {/* Mobile metadata */}
-      <span
-        className="sm:hidden"
-        style={{ fontSize: "11px", color: "var(--text-muted)", flexShrink: 0 }}
-      >
-        {lvl} · {schoolAbbr}
+      <span className="flex-shrink-0 text-[15.8px] sm:hidden">
+        {lvl} · {schoolCode}
       </span>
     </button>
   );

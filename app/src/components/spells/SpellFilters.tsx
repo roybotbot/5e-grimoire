@@ -5,6 +5,8 @@ import { SCHOOL_DISPLAY_ABBR } from "../../data/schools";
 import type { FilterGroup, FilterState } from "../../hooks/useSpellFilters";
 import type { CastingTimeCategory } from "../../data/spellTypes";
 
+const LABEL = "min-w-8 text-[13px] font-semibold uppercase tracking-[0.14em]";
+
 const LEVELS = [
   { label: "C", value: 0, title: "Cantrip" },
   { label: "1", value: 1 },
@@ -76,7 +78,7 @@ function FilterClearButton({
     <button
       type="button"
       onClick={onClick}
-      className="px-1.5 py-0.5 text-[10px] font-medium border rounded-[2px] border-[var(--border-subtle)] text-[var(--accent-danger)] bg-transparent hover:bg-[var(--bg-panel)] cursor-pointer"
+      className="h-7 cursor-pointer rounded-[2px] border border-black bg-white px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
       aria-label={`Clear ${label} filter`}
       title={`Clear ${label} filter`}
     >
@@ -110,17 +112,10 @@ export function SpellFilters({
   const selectedSources = filters.sources ? Array.from(filters.sources) : [];
 
   return (
-    <div
-      className="px-4 py-2 flex flex-col gap-1.5 border-b flex-shrink-0"
-      style={{ borderColor: "var(--border-subtle)", background: "var(--bg-base)", position: "relative", zIndex: 10 }}
-    >
+    <div className="relative z-10 flex flex-shrink-0 flex-col gap-1.5 border-b border-black bg-white px-4 py-2">
       {/* Row 1: Level */}
       <div className="flex items-center gap-2 flex-wrap">
-        <span
-          style={{ fontSize: "11px", color: "var(--text-muted)", minWidth: "32px" }}
-        >
-          Level
-        </span>
+        <span className={LABEL}>Level</span>
         <div className="flex items-center gap-1 flex-wrap">
           {LEVELS.map(({ label, value, title }) => (
             <Toggle
@@ -142,9 +137,7 @@ export function SpellFilters({
       {/* Row 2: School | Time */}
       <div className="flex items-center gap-3 flex-wrap">
         <div className="flex items-center gap-2 flex-wrap">
-          <span style={{ fontSize: "11px", color: "var(--text-muted)", minWidth: "32px" }}>
-            School
-          </span>
+          <span className={LABEL}>School</span>
           <div className="flex items-center gap-1 flex-wrap">
             {SCHOOLS.map(({ index, abbr }) => (
               <Toggle
@@ -163,13 +156,10 @@ export function SpellFilters({
           </div>
         </div>
 
-        <div
-          className="w-px self-stretch"
-          style={{ background: "var(--border-subtle)" }}
-        />
+        <div className="w-px self-stretch bg-black" />
 
         <div className="flex items-center gap-2 flex-wrap">
-          <span style={{ fontSize: "11px", color: "var(--text-muted)" }}>Time</span>
+          <span className={LABEL}>Time</span>
           <div className="flex items-center gap-1 flex-wrap">
             {CASTING_TIMES.map(({ label, value }) => (
               <Toggle
@@ -215,7 +205,8 @@ export function SpellFilters({
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="px-2 py-0.5 text-[11px] font-medium border rounded-[2px] bg-[var(--bg-panel)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:bg-[var(--bg-raised)] cursor-pointer"
+          aria-expanded={expanded}
+          className="h-7 cursor-pointer rounded-[2px] border border-black bg-white px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-[#d4d4d4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
         >
           {expanded ? "Less ▴" : "More ▾"}
         </button>
@@ -224,7 +215,7 @@ export function SpellFilters({
           <button
             type="button"
             onClick={onClearAll}
-            className="ml-auto px-2 py-0.5 text-[11px] font-medium border rounded-[2px] border-[var(--accent-danger)] text-[var(--accent-danger)] bg-transparent hover:bg-[var(--bg-panel)] cursor-pointer"
+            className="ml-auto h-7 cursor-pointer rounded-[2px] border border-black bg-white px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
           >
             Clear All
           </button>
@@ -234,7 +225,7 @@ export function SpellFilters({
       {/* Expanded row: Components | Damage | Source */}
       {expanded && (
         <div className="flex items-center gap-2 flex-wrap">
-          <span style={{ fontSize: "11px", color: "var(--text-muted)" }}>Comp.</span>
+          <span className={LABEL}>Comp.</span>
           <div className="flex items-center gap-1">
             {["V", "S", "M"].map((comp) => (
               <Toggle
