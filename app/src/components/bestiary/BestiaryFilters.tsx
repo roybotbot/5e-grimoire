@@ -118,7 +118,7 @@ export function BestiaryFilters({
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="h-7 cursor-pointer border border-ink bg-paper px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 hover:bg-aluminum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="h-7 max-sm:h-[23.8px] cursor-pointer border border-ink bg-paper px-2 max-sm:px-[6.8px] text-[13px] max-sm:text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 hover:bg-aluminum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           {expanded ? "Less ▴" : "More ▾"}
         </button>
@@ -127,7 +127,7 @@ export function BestiaryFilters({
           <button
             type="button"
             onClick={onClearAll}
-            className="ml-auto h-7 cursor-pointer border border-ink bg-paper px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 hover:bg-aluminum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="ml-auto h-7 max-sm:h-[23.8px] cursor-pointer border border-ink bg-paper px-2 max-sm:px-[6.8px] text-[13px] max-sm:text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 hover:bg-aluminum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Clear All
           </button>

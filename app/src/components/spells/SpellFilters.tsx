@@ -78,7 +78,7 @@ function FilterClearButton({
     <button
       type="button"
       onClick={onClick}
-      className="h-7 cursor-pointer rounded-[2px] border border-ink bg-paper px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      className="h-7 max-sm:h-[23.8px] cursor-pointer rounded-[2px] border border-ink bg-paper px-2 max-sm:px-[6.8px] text-[13px] max-sm:text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       aria-label={`Clear ${label} filter`}
       title={`Clear ${label} filter`}
     >
@@ -206,7 +206,7 @@ export function SpellFilters({
           type="button"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          className="h-7 cursor-pointer rounded-[2px] border border-ink bg-paper px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-aluminum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+          className="h-7 max-sm:h-[23.8px] cursor-pointer rounded-[2px] border border-ink bg-paper px-2 max-sm:px-[6.8px] text-[13px] max-sm:text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-aluminum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
         >
           {expanded ? "Less ▴" : "More ▾"}
         </button>
@@ -215,7 +215,7 @@ export function SpellFilters({
           <button
             type="button"
             onClick={onClearAll}
-            className="ml-auto h-7 cursor-pointer rounded-[2px] border border-ink bg-paper px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="ml-auto h-7 max-sm:h-[23.8px] cursor-pointer rounded-[2px] border border-ink bg-paper px-2 max-sm:px-[6.8px] text-[13px] max-sm:text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Clear All
           </button>

@@ -64,7 +64,7 @@ export function SpeciesFilters({
           <button
             type="button"
             onClick={onClearAll}
-            className="ml-auto min-h-7 cursor-pointer border border-ink bg-paper px-2 text-[13px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="ml-auto min-h-7 max-sm:min-h-[23.8px] max-sm:h-[23.8px] cursor-pointer border border-ink bg-paper px-2 max-sm:px-[6.8px] text-[13px] max-sm:text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors duration-100 ease-linear hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Clear All
           </button>

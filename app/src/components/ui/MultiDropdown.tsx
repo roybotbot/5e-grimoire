@@ -51,7 +51,7 @@ export function MultiDropdown({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className={`h-7 px-2 border border-ink rounded-[2px] font-mono text-[13px] font-semibold uppercase tracking-[0.14em] cursor-pointer flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+        className={`h-7 max-sm:h-[23.8px] px-2 max-sm:px-[6.8px] border border-ink rounded-[2px] font-mono text-[13px] max-sm:text-[11px] font-semibold uppercase tracking-[0.14em] cursor-pointer flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
           selected.length > 0
             ? "bg-ink text-paper"
             : "bg-paper text-ink hover:bg-aluminum"
